@@ -1,6 +1,6 @@
 ---
 name: release
-description: Cut and publish a project release — verify or derive the version number (patch/minor/major) from the changelog and accumulated changes, follow the repo's own branch and versioning strategy, rebase release branches from main/master before tagging, run pr-post-audit when commits have accumulated since the last release, and tag/publish only on green CI at the exact release SHA. Use when the user asks to release, cut/ship/publish/tag a version ("release 2.1", "cut a minor", "ship a patch", "publish the release"), or finalize a changelog for a version. Not for oh-my-opencode-slim release candidates — that is release-smoke-test.
+description: Cut and publish a project release — verify or derive the version number (patch/minor/major) from the changelog and accumulated changes, follow the repo's own branch and versioning strategy, rebase release branches from main/master before tagging, run pr-post-audit when commits have accumulated since the last release, and tag/publish only on green CI at the exact release SHA. Use when the user asks to release, cut/ship/publish/tag a version ("release 2.1", "cut a minor", "ship a patch", "publish the release"), or finalize a changelog for a version.
 ---
 
 # Release
@@ -77,7 +77,7 @@ Then follow the flow the project actually uses:
 Establish what accumulated since the last release tag AND what audit
 evidence already covers it — per-PR audits from `pr-audit`, a clean
 `pr-post-audit` on a recorded SHA (use its incremental-base option), or a
-`pr-bump` consolidated dependency update with its checks recorded:
+consolidated dependency update with its checks recorded:
 
 ```bash
 git rev-list --count "$(git describe --tags --abbrev=0)"..HEAD
@@ -88,7 +88,7 @@ Skip `pr-post-audit` only when BOTH hold:
 - at most 2 commits since the last tag, and
 - every one of those commits carries recorded audit evidence.
 
-Counting commits alone is not enough — one consolidated `pr-bump` commit can
+Counting commits alone is not enough — one consolidated dependency update can
 carry five dependency changes — which is why coverage, not the count, is the
 real gate. Record the count, the evidence, and the skip decision in the
 final report.

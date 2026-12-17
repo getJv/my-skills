@@ -13,6 +13,7 @@ __pycache__/
 *.png
 *.jpg
 *.jpeg
+!humanizer/.codex-plugin/logo.png
 
 # Credentials — this repo is PUBLIC. fact-check harness outputs and any
 # accidental secret material must never be committed.
