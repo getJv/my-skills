@@ -4,11 +4,16 @@ This index records the curation decisions made on 2026-12-17. Source links are p
 
 Quarantined skills are stored under `quarantine/` for future review. Agents that scan recursively or have existing installations may still discover them. Pending skills have not been imported.
 
+See the [pstack review](review-pstack-2026-12-17.md) for the analysis of its nine selected skills.
+
 | Status | Name | Source URL |
 | --- | --- | --- |
 | Keep | `agent-browser` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/agent-browser/SKILL.md) |
+| Rejected | `architect` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/architect/SKILL.md) |
 | Rejected | `akita-finish` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/akita-finish/SKILL.md) |
+| Keep | `benchmark-checklist` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/benchmark-checklist/SKILL.md) |
 | Removed | `blog-cost-charts` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/blog-cost-charts/SKILL.md) |
+| Rejected | `blast-radius` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/blast-radius/SKILL.md) |
 | Quarantine | `clonedeps` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/clonedeps/SKILL.md) |
 | Keep | `codemap` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/codemap/SKILL.md) |
 | Removed | `deepwork` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/deepwork/SKILL.md) |
@@ -17,10 +22,12 @@ Quarantined skills are stored under `quarantine/` for future review. Agents that
 | Keep | `github-resolution` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/github-resolution/SKILL.md) |
 | Keep | `humanizer` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/humanizer/SKILL.md) |
 | Removed | `improve-codebase-architecture` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/improve-codebase-architecture/SKILL.md) |
+| Rejected | `interrogate` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/interrogate/SKILL.md) |
 | Keep | `iss-audit` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/iss-audit/SKILL.md) |
 | Pending review | `local-qwen` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/local-qwen/SKILL.md) |
 | Removed | `loop-engineering` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/loop-engineering/SKILL.md) |
 | Removed | `post-refactor` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/post-refactor/SKILL.md) |
+| Rejected | `poteto-mode` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/poteto-mode/SKILL.md) |
 | Keep | `pr-audit` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/pr-audit/SKILL.md) |
 | Removed | `pr-bump` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/pr-bump/SKILL.md) |
 | Keep | `pr-post-audit` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/pr-post-audit/SKILL.md) |
@@ -29,5 +36,9 @@ Quarantined skills are stored under `quarantine/` for future review. Agents that
 | Removed | `release-smoke-test` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/release-smoke-test/SKILL.md) |
 | Keep | `security-audit` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/security-audit/SKILL.md) |
 | Keep | `simplify` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/simplify/SKILL.md) |
+| Rejected | `tdd` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/tdd/SKILL.md) |
+| Keep | `typescript-best-practices` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/typescript-best-practices/SKILL.md) |
+| Rejected | `unslop` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/unslop/SKILL.md) |
 | Quarantine | `verification-planning` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/verification-planning/SKILL.md) |
+| Rejected | `why` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/why/SKILL.md) |
 | Removed | `worktrees` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/worktrees/SKILL.md) |
