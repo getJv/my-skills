@@ -1,6 +1,6 @@
 ---
 name: configure-goreleaser
-description: Use when a Go CLI needs GoReleaser to build and attach binaries, archives, or checksums to GitHub Releases. Also use to add manual artifact recovery or temporary snapshot builds. Integrates with Release Please.
+description: Set up GoReleaser for Go CLI binaries, archives, checksums, artifact recovery, and snapshot builds, or migrate an existing GoReleaser config to .config/. Integrates with Release Please.
 ---
 
 # Configure GoReleaser
@@ -9,11 +9,21 @@ description: Use when a Go CLI needs GoReleaser to build and attach binaries, ar
 
 Find the Go module, the CLI's `main` package, its binary name, existing release assets, and their consumers. Use the Go version from the project's `go.mod` or its existing CI setup. Preserve platforms, archive formats, asset names, version flags, CGO requirements, and build hooks already used by the project. If several CLIs are plausible and the intended one cannot be determined, confirm the target.
 
-Find the workflow job that creates the GitHub Release and exposes the selected package's `release_created` and `tag_name` outputs. If the repository lacks that workflow, apply `$configure-release-please` first when both are requested, or report it as the prerequisite. Keep a single publishing job for each release target.
+For a new Release Please integration, find the workflow job that creates the GitHub Release and exposes the selected package's `release_created` and `tag_name` outputs. If the repository lacks that workflow, apply `$configure-release-please` first when both are requested, or report it as the prerequisite. Keep a single publishing job for each release target.
 
 ## 2. Configure the artifacts
 
-For a new setup, adapt [the GoReleaser v2 template](assets/.config/goreleaser.yaml) and add it as `.config/goreleaser.yaml`. If `.config/README.md` is absent, create it with a short explanation that the directory groups project tooling configuration and release metadata to keep the repository root uncluttered. When updating an existing GoReleaser setup, keep its config path unless a migration is requested.
+### Existing setup
+
+When asked to configure GoReleaser or consolidate its files, apply the `.config/` layout to the existing setup. Keep the existing paths for a narrower change that does not involve the layout.
+
+1. Find the active config via `--config` or `-f` in workflow action arguments, shell commands, and build scripts. For an implicit path, check the installed version's default config names in the command's working directory. For a GitHub Actions step, inspect the action's `workdir`. If callers are absent, look for established configs among tracked project files and exclude templates and examples. [GoReleaser action inputs](https://github.com/goreleaser/goreleaser-action#inputs)
+2. Move the active config to `.config/goreleaser.yaml`. Keep its path if it is already wired under `.config/`. Resolve ambiguous sources and destination collisions before moving files. When separate release targets use distinct configs, preserve a distinct destination for each. Preserve the config contents, build working directory, and artifact names. Check any relative includes or auxiliary paths for changes in resolution after the move.
+3. Update calls in workflows, scripts, and documented commands to pass `--config` with the new path relative to the existing working directory. For jobs that check out a release tag, resolve the config after checkout so recovery of a pre-migration tag uses its historical config path. Use the config present at the checked-out ref for snapshot jobs. If paths and references already use `.config/`, the migration is complete. After handling an existing setup, continue directly to local validation in step 4 unless the user also requested other release changes. Verify the config and artifact contract against the originals.
+
+### New setup
+
+Adapt [the GoReleaser v2 template](assets/.config/goreleaser.yaml) and add it as `.config/goreleaser.yaml`. If `.config/README.md` is absent, create it with a short explanation that the directory groups project tooling configuration and release metadata to keep the repository root uncluttered.
 
 Set `project_name` and the `main` package path. For a new CLI, `APP_BINARY_NAME` overrides the executable name and the archive prefix. An unset or empty variable gives `app-bin`. For a project with an established name, keep its existing names or use the known name as the fallback in both templates. Keep the name stable across release recovery so that existing download URLs and checksums keep matching.
 
@@ -35,6 +45,6 @@ For a manual run, enter exactly one input. `tag_name` recovers artifacts for an 
 
 ## 4. Validate and report GitHub setup
 
-Run `actionlint` on the combined workflow, `go test ./...`, `goreleaser check .config/goreleaser.yaml`, and `goreleaser build --snapshot --clean --config .config/goreleaser.yaml` locally with the configured GoReleaser version and actual config path. Check the target binaries and the archive and checksum names in the config with `APP_BINARY_NAME` unset and set. Simulate push, recovery, and temporary snapshot inputs, including a manual run with both inputs set. Leave publishing and workflow dispatch for a separate authorized operation.
+Run `actionlint` on the affected workflow, `go test ./...`, `goreleaser check "$config"`, and `goreleaser build --snapshot --clean --config "$config"` locally with the configured GoReleaser version and the resolved path in `config`. Check the target binaries and the archive and checksum names. For workflows that use the template inputs, test `APP_BINARY_NAME` unset and set, and simulate push, recovery, and temporary snapshot inputs, including a manual run with both inputs set. For a migration, verify config resolution for the current ref and any supported pre-migration recovery tag. Leave publishing and workflow dispatch for a separate authorized operation.
 
 Report the exact workflow inputs, variables and secrets, where to configure them, and when they apply. In the template, `GITHUB_TOKEN` is supplied by Actions and the publishing job requests `contents: write`. Set the optional `APP_BINARY_NAME` under **Settings → Secrets and variables → Actions → Variables** to override the name. For manual runs, enter `tag_name` or `snapshot_tag` under **Actions → release workflow → Run workflow**. The GoReleaser template requires zero manually configured secrets. If the workflow also uses Release Please, include its separate token and repository settings in the same report. Highlight pending GitHub settings and omit credential values.

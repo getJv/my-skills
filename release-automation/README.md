@@ -21,4 +21,6 @@ If either skill is already installed, check its existing location before replaci
 
 Ask Codex to “Use `$configure-release-please` to configure releases in this project” for versioning and GitHub Releases. For a Go CLI, ask it to “Use `$configure-release-please` and `$configure-goreleaser` to configure releases in this project.” If a compatible release workflow is already present, use `$configure-goreleaser` on its own.
 
-New setups keep project configuration under `.config/` and the workflow under `.github/workflows/`. The skills validate changes locally and report which GitHub variables, secrets, and permissions the resulting workflow requires.
+The skills use `.config/` for project configuration and `.github/workflows/` for workflow definitions. In a project with existing automation, the selected skill locates the active files, moves them into `.config/`, and updates their callers while preserving release history and build settings. To request just the move, ask “Use `$configure-release-please` and `$configure-goreleaser` to move the existing release config into `.config/`.”
+
+The skills validate changes locally and report which GitHub variables, secrets, and permissions the resulting workflow requires.
