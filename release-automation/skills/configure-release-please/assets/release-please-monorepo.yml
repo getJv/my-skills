@@ -1,0 +1,64 @@
+name: Release Please
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  release:
+    # Keep manual artifact recovery separate from release creation.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      any_released: ${{ steps.matrix.outputs.any_released }}
+      releases_matrix: ${{ steps.matrix.outputs.releases_matrix }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@v4
+        with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          target-branch: main
+          config-file: .config/release-please-config.json
+          manifest-file: .config/release-please-manifest.json
+      - id: matrix
+        name: Build released modules matrix
+        env:
+          PATHS_RELEASED: ${{ steps.release.outputs.paths_released }}
+          RELEASE_OUTPUTS: ${{ toJSON(steps.release.outputs) }}
+        run: |
+          paths_json='[]'
+          if [[ -n "${PATHS_RELEASED:-}" ]]; then
+            paths_json=$PATHS_RELEASED
+          fi
+          outputs_json='{}'
+          if [[ -n "${RELEASE_OUTPUTS:-}" ]]; then
+            outputs_json=$RELEASE_OUTPUTS
+          fi
+          matrix=$(jq -cn \
+            --argjson paths "$paths_json" \
+            --argjson outputs "$outputs_json" \
+            '[
+              $paths[]
+              | select(. != ".")
+              | . as $p
+              | ($outputs[$p + "--tag_name"] // "") as $tag
+              | select($tag != "")
+              | {
+                  path: $p,
+                  component: ($outputs[$p + "--component"] // (if ($tag | contains("/")) then ($tag | sub("/v?[^/]+$"; "")) else $p end)),
+                  tag: $tag
+                }
+            ]')
+          if [[ $(jq 'length' <<<"$matrix") -gt 0 ]]; then
+            any_released=true
+          else
+            any_released=false
+          fi
+          echo "any_released=$any_released" >> "$GITHUB_OUTPUT"
+          echo "releases_matrix=$matrix" >> "$GITHUB_OUTPUT"

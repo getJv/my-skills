@@ -1,0 +1,35 @@
+version: 2
+project_name: module-a
+
+before:
+  hooks:
+    - go test ./...
+
+builds:
+  - id: module-a
+    main: .
+    binary: module-a
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - formats: [tar.gz]
+    name_template: 'module-a_{{ .Os }}_{{ .Arch }}'
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  disable: true
+
+snapshot:
+  version_template: '{{ or (index .Env "SNAPSHOT_TAG") (printf "%s-SNAPSHOT-%s" .Version .ShortCommit) }}'
+
+release:
+  mode: keep-existing
+  prerelease: auto

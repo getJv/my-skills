@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "separate-pull-requests": false,
+  "packages": {
+    "module-a": {
+      "release-type": "go",
+      "component": "module-a",
+      "initial-version": "0.1.0",
+      "include-v-in-tag": true,
+      "include-component-in-tag": true,
+      "tag-separator": "/"
+    },
+    "module-b": {
+      "release-type": "go",
+      "component": "module-b",
+      "initial-version": "0.1.0",
+      "include-v-in-tag": true,
+      "include-component-in-tag": true,
+      "tag-separator": "/"
+    }
+  }
+}
