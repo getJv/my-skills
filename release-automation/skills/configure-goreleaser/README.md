@@ -23,7 +23,7 @@ GoReleaser itself is free and open-source (`distribution: goreleaser`), requirin
 To keep monorepo publishing 100% free and reliable, this skill uses a tested OSS pattern:
 
 1. Each CLI module has its own small config file in `.config/goreleaser/<module>.yaml` (explicit `project_name`, `binary`, archive name, and `changelog.disable: true` since Release Please owns release notes).
-2. On `push`, the `binaries` job expands `strategy.matrix` from `needs.release.outputs.releases_matrix` and runs **only** for the modules released in that cycle.
+2. On `push`, the `binaries` job expands `strategy.matrix` from `needs.release.outputs.releases_matrix`. It publishes released CLI modules and skips entries without a matching `.config/goreleaser/<module>.yaml`, such as shared Go libraries.
 3. For each module, the runner checks out `<module>/vX.Y.Z`, verifies `<module>/go.mod` (no root `go.mod` is assumed), creates a runner-local SemVer tag `vX.Y.Z` (never pushed), sets up Go from `<module>/go.mod`, and runs `goreleaser release --skip=publish --clean` inside `workdir: <module>`.
 4. The workflow reads `dist/artifacts.json` and uploads the generated archives and `checksums.txt` directly to the existing `<module>/vX.Y.Z` GitHub Release via `gh release upload` using `GITHUB_TOKEN` (preserving Release Please's release notes and refusing duplicate overwrites unless explicitly authorized).
 

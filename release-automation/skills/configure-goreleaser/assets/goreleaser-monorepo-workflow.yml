@@ -31,7 +31,32 @@ jobs:
       matrix:
         release: ${{ fromJson(github.event_name == 'push' && needs.release.outputs.releases_matrix || format('[{{"path":"","component":"","tag":{0}}}]', toJSON(inputs.tag_name))) }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: goreleaser_config
+        name: Check whether this released module publishes CLI artifacts
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          MATRIX_PATH: ${{ matrix.release.path }}
+        run: |
+          skip=false
+          if [[ "$EVENT_NAME" == 'push' ]]; then
+            module_path=$MATRIX_PATH
+            if [[ -z "$module_path" || "$module_path" == /* || "$module_path" == "." || "$module_path" == ".." || "$module_path" == *".."* || ! "$module_path" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+              echo "Invalid module_path: $module_path" >&2
+              exit 1
+            fi
+            config_path=".config/goreleaser/${module_path}.yaml"
+            if [[ ! -f "$config_path" ]]; then
+              echo "::notice::Skipping $module_path because $config_path is not configured."
+              skip=true
+            fi
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
       - id: resolve
+        if: steps.goreleaser_config.outputs.skip != 'true'
         name: Resolve module and verify the release can accept artifacts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -81,11 +106,13 @@ jobs:
             echo "config_path=$config_path"
           } >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        if: steps.goreleaser_config.outputs.skip != 'true'
         with:
           ref: refs/tags/${{ steps.resolve.outputs.release_tag }}
           fetch-depth: 0
           persist-credentials: false
       - name: Prepare module build context
+        if: steps.goreleaser_config.outputs.skip != 'true'
         env:
           MODULE_PATH: ${{ steps.resolve.outputs.module_path }}
           CONFIG_PATH: ${{ steps.resolve.outputs.config_path }}
@@ -102,9 +129,11 @@ jobs:
           # GoReleaser OSS requires a SemVer tag without '/'. Keep this tag local to the runner.
           git tag -f -- "$SEMVER_TAG"
       - uses: actions/setup-go@v5
+        if: steps.goreleaser_config.outputs.skip != 'true'
         with:
           go-version-file: ${{ steps.resolve.outputs.module_path }}/go.mod
       - uses: goreleaser/goreleaser-action@v6
+        if: steps.goreleaser_config.outputs.skip != 'true'
         with:
           distribution: goreleaser
           version: v2.20.6
@@ -114,6 +143,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GORELEASER_CURRENT_TAG: ${{ steps.resolve.outputs.semver_tag }}
       - name: Upload module archives and checksums
+        if: steps.goreleaser_config.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           MODULE_PATH: ${{ steps.resolve.outputs.module_path }}
