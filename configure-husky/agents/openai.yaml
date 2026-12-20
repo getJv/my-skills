@@ -1,0 +1,3 @@
+interface:
+  display_name: "Configure Husky"
+  short_description: "Set up Husky hooks for commits"

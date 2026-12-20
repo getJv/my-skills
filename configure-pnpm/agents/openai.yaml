@@ -1,0 +1,3 @@
+interface:
+  display_name: "Configure pnpm"
+  short_description: "Set up pnpm scripts and workspaces"

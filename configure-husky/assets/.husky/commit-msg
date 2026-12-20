@@ -1,0 +1,1 @@
+node "$(dirname "$0")/remove-agent-coauthors.js" "$1"
