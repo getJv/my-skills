@@ -1,6 +1,6 @@
 ---
 name: reflect
-description: Analyze the active development session for durable learnings. Propose new project-local skills, improvements to existing skills, project instructions, or automated checks. Run only when explicitly requested with /reflect or $reflect.
+description: Analyze the active development session for durable learnings. Propose new project-local skills, improvements to existing skills, project instructions, or automated checks. Use only when explicitly requested with /reflect or $reflect.
 disable-model-invocation: true
 ---
 
@@ -304,6 +304,80 @@ Do not require TDD, repeated agent evaluations, or subagents as part of skill cr
 
 Do not introduce automatic hooks or background execution.
 
+## Automatic writing quality review
+
+Whenever Reflect creates or updates a skill, automatically apply both `unslop` and `humanizer` as the final writing-quality review.
+
+This review is mandatory for approved skill creation and updates. It does not require a separate user request.
+
+Do not apply these skills while analyzing transcripts, collecting evidence, or classifying findings.
+
+### Dependency discovery
+
+Before writing an approved skill:
+
+1. Locate the installed `unslop` and `humanizer` skills using the active runtime's skill discovery mechanism.
+2. Read their `SKILL.md` instructions.
+3. Apply their relevant guidelines within the current agent execution.
+
+Do not download, install, or modify these dependencies.
+
+If either skill is unavailable, report the missing dependency and ask whether to proceed without it.
+
+### Review sequence
+
+After drafting the technical content:
+
+1. Apply `unslop` to remove generic AI phrasing, filler, unnecessary repetition, and unnatural formatting.
+2. Apply `humanizer` to improve readability, naturalness, and the intended writing voice.
+3. Compare the revised content with the original technical draft.
+4. Restore any technical meaning, requirement, condition, or constraint lost during editing.
+5. Verify the final `SKILL.md` structure and frontmatter.
+6. Write the reviewed version to the approved destination.
+
+Perform one editing pass per skill. Do not start iterative rewriting loops.
+
+### Protected content
+
+Both reviews must preserve:
+
+- YAML frontmatter and skill metadata.
+- Skill names and triggering conditions.
+- Mandatory instructions and prohibitions.
+- Technical requirements and verification steps.
+- Commands, flags, paths, and code blocks.
+- Examples that demonstrate required behavior.
+- References, attributions, and licenses.
+- The intended scope and responsibility of the skill.
+
+Never sacrifice technical accuracy for stylistic consistency.
+
+### Language handling
+
+Apply `unslop` to the language used by the skill.
+
+The current `humanizer` is designed for English prose. Apply its English-specific guidelines only to English text.
+
+Do not translate skills solely to apply `humanizer`.
+
+### Execution boundaries
+
+- Do not invoke separate agents.
+- Do not run external evaluation suites.
+- Do not perform repeated editing cycles.
+- Do not modify the source `unslop` or `humanizer` skills.
+- Do not rewrite unrelated documentation.
+- Do not apply writing-quality reviews to raw session transcripts.
+- Do not ask for additional approval solely to perform these reviews.
+
+### Reporting
+
+After writing the approved skill, briefly confirm that both reviews were applied.
+
+Report only relevant technical limitations or missing dependencies.
+
+Do not produce separate `unslop` or `humanizer` reports unless explicitly requested.
+
 ## Destination policy
 
 Prefer project-local skill storage.
@@ -378,11 +452,13 @@ After approval:
 1. Confirm which proposals were approved.
 2. Resolve the appropriate project-local destinations.
 3. Read existing target files before editing.
-4. Create or update only the approved files.
+4. Draft the approved skill changes.
 5. Preserve unrelated instructions and existing conventions.
-6. Verify that generated `SKILL.md` files contain valid frontmatter and clear instructions.
-7. Check for duplicate or conflicting guidance.
-8. Summarize the changes.
+6. Automatically apply the `unslop` and `humanizer` review to new or updated skills.
+7. Verify technical accuracy, valid frontmatter, and clear instructions.
+8. Check for duplicate or conflicting guidance.
+9. Write only the approved final files.
+10. Summarize the changes.
 
 Do not run agent-based skill evaluations unless separately requested.
 
