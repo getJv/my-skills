@@ -48,6 +48,18 @@ The rewritten prompt should:
 - Leave product decisions and subjective preferences to the user.
 - Avoid introducing unnecessary frameworks, dependencies, or complexity.
 
+## Reference preservation
+
+Preserve all user-provided references exactly as supplied,
+including image tags, image URLs, file paths, attachments,
+links, and resource identifiers.
+
+Do not remove, summarize, replace, or reformat references
+when rewriting a prompt.
+
+Treat referenced images and files as primary evidence
+for the task, not optional context.
+
 ## Execution boundaries
 
 - Do not execute the rewritten task.
