@@ -1,10 +1,10 @@
 # Skill review index
 
-This index records the curation decisions made on 2026-12-17. Source links are pinned to the upstream snapshot inspected on that date. Removed and rejected skills remain listed so future comparisons do not restore, import, or re-review them automatically. Review one again only when the owner explicitly requests it.
+This index records decisions from the dated reviews below. Source links are pinned to the upstream snapshot inspected for each decision. Removed and rejected skills remain listed so future comparisons do not restore or import them automatically. Review one again only when the owner explicitly requests it.
 
 Quarantined skills are stored under `quarantine/` for future review. Agents that scan recursively or have existing installations may still discover them. Pending skills have not been imported.
 
-See the [pstack review](review-pstack-2026-12-17.md) for the analysis of its nine selected skills.
+See the [pstack review](review-pstack-2026-12-17.md) for the initial analysis of nine skills and the [2026-12-20 review](review-2026-12-20.md) for the later imports of four skills.
 
 | Status | Name | Source URL |
 | --- | --- | --- |
@@ -31,14 +31,16 @@ See the [pstack review](review-pstack-2026-12-17.md) for the analysis of its nin
 | Keep | `pr-audit` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/pr-audit/SKILL.md) |
 | Removed | `pr-bump` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/pr-bump/SKILL.md) |
 | Keep | `pr-post-audit` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/pr-post-audit/SKILL.md) |
-| Quarantine | `reflect` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/reflect/SKILL.md) |
+| Keep | `reflect` | [Upstream source](https://github.com/backnotprop/pstack/blob/b5041504c48fc9b357237d79e1fb6ebcbfe277ce/skills/reflect/SKILL.md) |
 | Quarantine | `release` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/release/SKILL.md) |
 | Removed | `release-smoke-test` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/release-smoke-test/SKILL.md) |
 | Keep | `security-audit` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/security-audit/SKILL.md) |
+| Keep | `sharpen` | [Upstream source](https://github.com/backnotprop/pstack/blob/b5041504c48fc9b357237d79e1fb6ebcbfe277ce/skills/sharpen/SKILL.md) |
 | Keep | `simplify` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/simplify/SKILL.md) |
+| Keep | `technical-writing` | [Upstream source](https://github.com/backnotprop/pstack/blob/b5041504c48fc9b357237d79e1fb6ebcbfe277ce/skills/technical-writing/SKILL.md) |
 | Rejected | `tdd` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/tdd/SKILL.md) |
 | Keep | `typescript-best-practices` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/typescript-best-practices/SKILL.md) |
-| Rejected | `unslop` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/unslop/SKILL.md) |
+| Keep | `unslop` | [Upstream source](https://github.com/backnotprop/pstack/blob/b5041504c48fc9b357237d79e1fb6ebcbfe277ce/skills/unslop/SKILL.md) |
 | Quarantine | `verification-planning` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/verification-planning/SKILL.md) |
 | Rejected | `why` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/why/SKILL.md) |
 | Removed | `worktrees` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/worktrees/SKILL.md) |
