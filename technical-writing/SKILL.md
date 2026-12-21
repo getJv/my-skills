@@ -32,6 +32,10 @@ Do not spawn a separate agent or repeat the writing process solely to apply `uns
 
 If `unslop` is unavailable, report that limitation briefly and continue using the principles in this skill. Do not fetch or install external dependencies automatically.
 
+## Editorial refinement order
+
+For new or revised documentation, first establish technical accuracy and finish the English draft. Then apply `unslop`, apply `humanizer` to applicable English prose, and apply `getjv-finish` as the final editorial pass when the document is within its scope. Locate each skill through the active runtime's discovery mechanism and read its instructions. Keep this to one pass per skill. If a refiner is unavailable, report that limitation and continue with the remaining checks. Do not install dependencies or spawn agents. After refinement, recheck claims, commands, examples, requirements, and protected references against the evidence. Editorial changes never establish technical correctness.
+
 ## Language policy
 
 English is the canonical working language for all documentation.

@@ -19,3 +19,18 @@ When comparing upstream changes, use the index to identify new skills and preser
 Active skills have top-level directories containing a `SKILL.md` and any supporting files. Quarantined skills retain their files under `quarantine/` for future review. Moving a skill does not disable existing copies, symlinks, or agent configurations, and tools that scan recursively may still discover it. Check each local or remote agent's configured search paths when setting up the collection.
 
 The `humanizer` package is vendored from [blader/humanizer](https://github.com/blader/humanizer) at version 5.0.0, without its Git metadata. Review upstream changes before updating the package.
+
+## Documentation maintenance
+
+- [`reflect-docs`](reflect-docs/SKILL.md) checks an active session, an explicit Git revision range, or a pull request for evidence-backed documentation gaps. It proposes changes read-only and edits only specifically approved proposals through [`technical-writing`](technical-writing/SKILL.md). It uses [`docsmap`](docsmap/SKILL.md) when available, and works through direct repository inspection otherwise.
+- [`docsmap`](docsmap/SKILL.md) maps meaningful documentation purposes, audiences, feature coverage, and related code so agents can find destinations and spot overlap. It does not replace the implementation maps in [`codemap`](codemap/SKILL.md).
+- [`reflect`](reflect/SKILL.md) remains focused on durable agent learnings. Release Please remains responsible for generated changelogs and release outputs.
+
+Example requests:
+
+- `$reflect-docs review this active development session in the current repository`
+- `$reflect-docs review HEAD~5..HEAD`
+- `$reflect-docs review PR #123 in this repository`
+- `$docsmap map documentation for the authentication workflow`
+
+Codex and Antigravity discover workspace skills under `.agents/skills/`. Place or link the selected skill directories there in the consuming workspace. This collection remains in its existing top-level layout and does not alter global skill installations.
