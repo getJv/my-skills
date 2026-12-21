@@ -32,17 +32,65 @@ Do not spawn a separate agent or repeat the writing process solely to apply `uns
 
 If `unslop` is unavailable, report that limitation briefly and continue using the principles in this skill. Do not fetch or install external dependencies automatically.
 
-## Language
+## Language policy
 
-Write in the language requested by the user.
+English is the canonical working language for all documentation.
 
-If no language is specified, follow the existing document's language and conventions.
+Unless the user explicitly requests another output language, write and deliver documentation in English, regardless of the language used in the request or the existing document.
 
-Apply English-specific grammar rules only to English prose.
+### English-first workflow
 
-Preserve established technical terms, identifiers, API names, commands, and file paths.
+When the user explicitly requests documentation in Portuguese or another language:
 
-Do not translate code identifiers or alter command syntax for stylistic consistency.
+1. Understand the request and its source materials.
+2. Draft the complete document in English.
+3. Verify technical accuracy, facts, requirements, and references.
+4. Apply all applicable writing and editorial refinement skills to the English draft.
+5. Complete the final technical and editorial verification in English.
+6. Translate the finished document into the requested output language.
+7. Perform a translation-fidelity check without repeating the full editorial pipeline.
+8. Deliver only the requested language unless the user asks for both versions.
+
+Do not translate intermediate drafts or alternate between languages during the refinement process.
+
+Do not translate source material unnecessarily. Read and interpret source material in its original language, then produce the canonical English draft.
+
+### Translation fidelity
+
+The final translation must preserve:
+
+- Technical meaning, requirements, constraints, and exceptions.
+- Proper names, personal names, organizations, and brands.
+- Product names, project names, and library names.
+- API names, class names, function names, variables, and identifiers.
+- CLI commands, flags, configuration keys, environment variables, and file paths.
+- Code blocks, inline code, syntax, and executable examples.
+- URLs, hyperlinks, image references, and citations.
+- Numbers, units, measurements, and mathematical expressions.
+- Established technical terminology whose original form is more precise or conventional.
+
+Translate explanatory prose naturally into the requested language.
+
+Keep technical terms in English when translating them would introduce ambiguity, depart from established usage, or change their meaning.
+
+Do not translate proper names, brands, or technical identifiers solely for linguistic consistency.
+
+Preserve existing code examples without rewriting or translating executable content.
+
+### Output language
+
+- Default: English.
+- Explicit Portuguese request: Portuguese, translated from the finalized English document.
+- Explicit request for another language: that language, translated from the finalized English document.
+- Explicit request for multiple languages: produce the finalized English version first, then the requested translations.
+
+A request written in Portuguese does not, by itself, constitute a request for Portuguese documentation.
+
+### Exceptions
+
+If the user explicitly requests that a document be authored directly in another language, follow that instruction.
+
+Do not force English-first processing when the task specifically concerns original-language wording, linguistic analysis, localization testing, or text that must remain in its original language.
 
 ## Vary the rhythm
 
@@ -209,8 +257,9 @@ Before delivering the text:
 4. Check commands and examples against available evidence.
 5. Remove unnecessary repetition.
 6. Apply `unslop`.
-7. Preserve project conventions and author intent.
-8. Confirm no unsupported claims were introduced.
+7. Apply `getjv-finish` as the final editorial pass when the document falls within its scope.
+8. Preserve project conventions and author intent.
+9. Confirm no unsupported claims were introduced.
 
 Verify counts, paths, file trees, and repository-specific statements against the current source when available.
 
