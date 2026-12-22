@@ -2,6 +2,12 @@
 
 Human usage guide for [`SKILL.md`](SKILL.md). The skill integrates [GoReleaser v2](https://goreleaser.com/) (open-source / free distribution) into a Release Please GitHub Actions workflow to build and publish Go CLI binaries, `.tar.gz` archives, and `checksums.txt`, plus manual artifact recovery and snapshot builds.
 
+## Optional distribution and obfuscation
+
+`standard` remains the default and needs no new settings. Request `private-source-public-binaries` explicitly to configure a private source repository with a separate public binary distribution repository. The skill inspects the project, proposes a destination and Actions variable and secret names, and requests confirmation before editing. Garble defaults on for this strategy; `-literals` and `-tiny` are independent opt-ins. Garble can also be requested with standard distribution.
+
+The [configuration and credential guide](references/private-distribution.md) describes the approval flow, least-privilege fine-grained PAT and GitHub App options, rotation, single-build publication, verification and recovery. Public publication requires project-specific implementation and validation; the existing workflow fragments cover standard publication only.
+
 ## When to use this skill
 
 - **Use `$configure-goreleaser`** when you want GitHub Releases to include prebuilt CLI binaries (`.tar.gz` archives + `checksums.txt`) so users do not need Go installed.
@@ -56,7 +62,7 @@ Builds binaries from the selected branch/ref without creating a GitHub Release o
 
 ## GitHub setup and secrets
 
-- **Secrets required:** none (uses the built-in `GITHUB_TOKEN` with `contents: write` on `binaries` and `contents: read` on `snapshot`).
+- **Standard strategy secrets required:** none (uses the built-in `GITHUB_TOKEN` with `contents: write` on `binaries` and `contents: read` on `snapshot`).
 - **Optional repository variable (single-module template only):** `APP_BINARY_NAME` under **Settings → Secrets and variables → Actions → Variables** to override the default binary/archive name.
 
 ## Prompt examples

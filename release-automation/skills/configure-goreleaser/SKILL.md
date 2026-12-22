@@ -1,9 +1,15 @@
 ---
 name: configure-goreleaser
-description: Set up GoReleaser for Go CLI binaries, archives, checksums, artifact recovery, and snapshot builds, migrate an existing GoReleaser config to .config/, or configure an opt-in multi-module Go monorepo with matrix publishing. Integrates with Release Please.
+description: Set up GoReleaser for Go CLI binaries, archives, checksums, artifact recovery, and snapshot builds, migrate an existing GoReleaser config to .config/, or configure an opt-in multi-module Go monorepo with matrix publishing. Integrates with Release Please; supports opt-in Garble and private-source public-binary distribution.
 ---
 
 # Configure GoReleaser
+
+## Distribution and obfuscation selection
+
+Use `standard` by default, with obfuscation disabled. Preserve all existing behavior when the user asks only to configure GoReleaser. Activate `private-source-public-binaries` only on explicit request. This strategy defaults to Garble enabled and retains private release publication; it requires interactive configuration and approval before project edits. A request for Garble alone enables independent obfuscation with standard distribution. In either case ask separately about `-literals` and `-tiny`, both defaulting to false; explain their tradeoffs. Follow [the private distribution and Garble reference](references/private-distribution.md) for inspection, confirmation, credentials, implementation and validation. Its approval requirement applies when configuring the opt-in strategy; it does not apply to ordinary standard setups.
+
+For the private strategy, do not enable production publication until the full publication contract and recovery path in the reference have been implemented and verified for the project. Adapt existing workflow jobs rather than replacing the release manager. The supplied standard workflow fragments are not a complete implementation of dual publication; do not claim otherwise. If the necessary publication and verification logic cannot be implemented and validated, report the limitation and leave public publication disabled.
 
 ## 1. Identify the build and release contract
 
