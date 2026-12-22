@@ -34,3 +34,35 @@ Example requests:
 - `$docsmap map documentation for the authentication workflow`
 
 Codex and Antigravity discover workspace skills under `.agents/skills/`. Place or link the selected skill directories there in the consuming workspace. This collection remains in its existing top-level layout and does not alter global skill installations.
+
+## Adding a skill
+
+Create a directory in this repository and add its `SKILL.md`. Then link it into
+the harnesses you use:
+
+```sh
+name=my-skill
+mkdir -p "$HOME/projects/my-skills/$name"  # add SKILL.md here
+
+for h in \
+  "$HOME/.claude/skills" \
+  "$HOME/.agents/skills" \
+  "$HOME/.codex/skills" \
+  "$HOME/.config/opencode/skills" \
+  "$HOME/opencode/.opencode/skills"; do
+  mkdir -p "$h"
+  ln -s "$HOME/projects/my-skills/$name" "$h/$name"
+done
+```
+
+Harnesses read `SKILL.md` at startup, so restart a running agent to pick up a
+newly added skill.
+
+To install skills from a repository with [`npx skills add`](https://www.skills.sh/docs/cli),
+repeat `--skill` for each skill you want from that source:
+
+```sh
+npx skills add vercel-labs/agent-skills \
+  --skill frontend-design \
+  --skill skill-creator
+```
