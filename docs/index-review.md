@@ -8,6 +8,7 @@ See the [pstack review](review-pstack-2026-12-17.md) for the initial analysis of
 
 | Status | Name | Source URL |
 | --- | --- | --- |
+| Keep | `playwright-best-practices` | [Upstream source](https://github.com/currents-dev/playwright-best-practices-skill/tree/0b75b5835a87de1fdd202ba965f3bc5a27738fdf/playwright-best-practices) |
 | Keep | `agent-browser` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/agent-browser/SKILL.md) |
 | Rejected | `architect` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/architect/SKILL.md) |
 | Rejected | `akita-finish` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/akita-finish/SKILL.md) |
