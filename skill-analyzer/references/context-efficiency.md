@@ -1,0 +1,3 @@
+# Context efficiency
+
+Measure description size, initial context, mandatory and conditional documents, transitive skill dependencies and maximum context for each workflow. Identify duplicated instructions, repeated examples and unnecessary nested invocations. Separate total package size from content loaded for each workflow. Report bytes and lines and, when available, token estimates with tokenizer or estimation method; distinguish measured values from estimates. Compare original and proposal using the same method. Use progressive disclosure without removing security boundaries or verification. Do not impose universal token limits.

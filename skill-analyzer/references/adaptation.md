@@ -1,0 +1,7 @@
+# Adaptation
+
+Adapt only content eligible under security, license and scoring gates. Preserve original intent, license terms and attribution. Improve activation descriptions using positive and negative examples. Remove incidental vendor dependencies while preserving essential technology specialization. Replace incidental harness assumptions with capability-based instructions and supported alternatives; never invent platform capabilities or commands.
+
+Keep core instructions in `SKILL.md`. When workflows branch, add a routing table near the beginning; avoid one for a linear workflow. Move specialized procedures into playbooks and detailed knowledge into conditional references. Consolidate overlapping skills while preserving useful local behavior. Extract independently valuable components only after independent assessment and license review. Introduce deterministic scripts only when they materially improve reliability or efficiency. For each script document inputs, outputs, runtime, permissions, dependencies, side effects and failure conditions.
+
+Draft reviewable content or focused diffs without modifying the target. Independently reassess the proposed version, compare dependencies, context and cost, perform the trusted editorial sequence in the main skill, then validate. Blocked content gets no adoption proposal; unverified claims remain estimates. Application requires explicit authorization.

@@ -66,3 +66,24 @@ npx skills add vercel-labs/agent-skills \
   --skill frontend-design \
   --skill skill-creator
 ```
+
+## Skill assessment
+
+[`skill-analyzer`](skill-analyzer/SKILL.md) inventories and assesses candidate skills before adoption. It supports individual skills, bundles, and upstream comparisons. It treats candidate files as untrusted and prepares proposals without applying them.
+
+Example requests:
+
+- `$skill-analyzer assess ./candidate-skill for this collection` (individual; defaults to `propose`).
+- `$skill-analyzer scan ./candidate-repository` (bundle; defaults to `scan`).
+- `$skill-analyzer review upstream changes since the previously reviewed revision for ./candidate-repository` (upstream; defaults to `review`).
+
+The `scan`, `review`, and `propose` modes can be explicitly selected. A scan is initial triage, not a complete security assessment. Configure preferred models and fallbacks in [`models.yaml`](skill-analyzer/config/models.yaml). The skill checks the active runtime's available models where supported, respects explicit overrides, and falls back to an authorized compatible model or sequential work when appropriate. Model availability and runtime confirmation must be reported separately.
+
+For a local static inventory, run:
+
+```sh
+python3 skill-analyzer/scripts/inventory.py /path/to/candidate
+python3 skill-analyzer/scripts/inventory.py /path/to/candidate --json
+```
+
+The inventory reports observations without executing candidate content; its limits and exit codes are documented in the [bundle review reference](skill-analyzer/references/bundle-review.md). Analyzer recommendations are distinct from the owner's curation decisions.

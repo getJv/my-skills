@@ -1,0 +1,5 @@
+# Capability comparison
+
+Inspect active target skills and bundles, supporting documentation, playbooks, review indexes, prior decisions and quarantine records. Compare actual instructions and behavior, not names. Classify each relationship as Unique, Complementary, Partial overlap, Redundant or Conflicting. For each capability cite source and target evidence, strengths and weaknesses, behavior worth preserving, missing capabilities, better candidate and local implementations, conflicts, regressions and independent extraction opportunities. Prefer improving an existing skill when responsibilities overlap. Recommend no changes if there is no meaningful benefit.
+
+For upstream review compare the previously reviewed upstream revision, current upstream revision and current local implementation. Pin all three, identify changed resources and unchanged instructions affected by those changes, and preserve intentional local customizations. If a revision is unavailable, state which comparison is incomplete and defer conclusions that depend on it. Respect prior rejected and removed decisions unless the user explicitly requests review.

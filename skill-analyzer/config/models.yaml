@@ -1,0 +1,27 @@
+version: 1
+harnesses:
+  codex:
+    discovery: {preferred: gpt-6-luna, capability: efficient, fallbacks: []}
+    assessment: {preferred: gpt-6.2-sol, capability: advanced, fallbacks: [gpt-6.1-sol]}
+    operations: {preferred: gpt-6-luna, capability: efficient, fallbacks: []}
+  antigravity:
+    discovery: {preferred: gemini-helium-medium, capability: efficient, fallbacks: []}
+    assessment: {preferred: gemini-4-neon-high, capability: advanced, fallbacks: []}
+    operations: {preferred: gemini-helium-medium, capability: efficient, fallbacks: []}
+  claude:
+    discovery: {preferred: haiku, capability: efficient, fallbacks: []}
+    assessment: {preferred: sonnet, capability: advanced, fallbacks: []}
+    operations: {preferred: haiku, capability: efficient, fallbacks: []}
+execution:
+  concurrency: auto
+  allow_user_override: true
+  allow_compatible_fallback: true
+  allow_cross_provider_fallback: false
+  allow_sequential_fallback: true
+  allow_nested_delegation: false
+review:
+  default_individual_mode: propose
+  default_bundle_mode: scan
+  default_upstream_mode: review
+  preserve_previous_decisions: true
+  require_revision_consistency: true
