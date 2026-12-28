@@ -1,12 +1,12 @@
 ---
-name: reflect
-description: Analyze the active development session for durable learnings. Propose new project-local skills, improvements to existing skills, project instructions, or automated checks. Use only when explicitly requested with /reflect or $reflect.
+name: reflect-learnings
+description: Analyze the requested development scope for durable learnings. Propose new project-local skills, improvements to existing skills, project instructions, or automated checks. Use only when explicitly requested directly or through the reflect router.
 disable-model-invocation: true
 ---
 
-# Reflect
+# Reflect learnings
 
-Analyze the active development session and extract durable, actionable knowledge that can improve future agent work.
+Analyze the active session by default. For an explicit PR or range, use only the verified diff and target tree, skip transcript discovery and distinguish observed changes from unknown rationale. Stop if that evidence is unavailable. Review the selected evidence and extract durable, actionable knowledge that can improve future agent work.
 
 The goal is to prevent repeated mistakes, preserve successful problem-solving procedures, and make verified discoveries reusable by future agents working on the same project.
 
@@ -306,77 +306,12 @@ Do not introduce automatic hooks or background execution.
 
 ## Automatic writing quality review
 
-Whenever Reflect creates or updates a skill, automatically apply both `unslop` and `humanizer` as the final writing-quality review.
-
-This review is mandatory for approved skill creation and updates. It does not require a separate user request.
-
-Do not apply these skills while analyzing transcripts, collecting evidence, or classifying findings.
-
-### Dependency discovery
-
-Before writing an approved skill:
-
-1. Locate the installed `unslop` and `humanizer` skills using the active runtime's skill discovery mechanism.
-2. Read their `SKILL.md` instructions.
-3. Apply their relevant guidelines within the current agent execution.
-
-Do not download, install, or modify these dependencies.
-
-If either skill is unavailable, report the missing dependency and ask whether to proceed without it.
-
-### Review sequence
-
-After drafting the technical content:
-
-1. Apply `unslop` to remove generic AI phrasing, filler, unnecessary repetition, and unnatural formatting.
-2. Apply `humanizer` to improve readability, naturalness, and the intended writing voice.
-3. Compare the revised content with the original technical draft.
-4. Restore any technical meaning, requirement, condition, or constraint lost during editing.
-5. Verify the final `SKILL.md` structure and frontmatter.
-6. Write the reviewed version to the approved destination.
-
-Perform one editing pass per skill. Do not start iterative rewriting loops.
-
-### Protected content
-
-Both reviews must preserve:
-
-- YAML frontmatter and skill metadata.
-- Skill names and triggering conditions.
-- Mandatory instructions and prohibitions.
-- Technical requirements and verification steps.
-- Commands, flags, paths, and code blocks.
-- Examples that demonstrate required behavior.
-- References, attributions, and licenses.
-- The intended scope and responsibility of the skill.
-
-Never sacrifice technical accuracy for stylistic consistency.
-
-### Language handling
-
-Apply `unslop` to the language used by the skill.
-
-The current `humanizer` is designed for English prose. Apply its English-specific guidelines only to English text.
-
-Do not translate skills solely to apply `humanizer`.
-
-### Execution boundaries
-
-- Do not invoke separate agents.
-- Do not run external evaluation suites.
-- Do not perform repeated editing cycles.
-- Do not modify the source `unslop` or `humanizer` skills.
-- Do not rewrite unrelated documentation.
-- Do not apply writing-quality reviews to raw session transcripts.
-- Do not ask for additional approval solely to perform these reviews.
-
-### Reporting
-
-After writing the approved skill, briefly confirm that both reviews were applied.
-
-Report only relevant technical limitations or missing dependencies.
-
-Do not produce separate `unslop` or `humanizer` reports unless explicitly requested.
+Before drafting, locate unslop and humanizer. If either is missing, ask whether
+to proceed without it. Do not install dependencies. Use `editorial-review` with the skill profile once on approved skill changes.
+If unavailable, apply installed unslop in the draft language and humanizer only to English prose,
+reporting missing checks. Preserve triggers, commands, constraints and examples.
+Never edit the refiners or process raw transcripts. Do not start agents, external
+evaluations or extra approval rounds when dependencies are available. Report checks actually run.
 
 ## Destination policy
 
@@ -454,7 +389,7 @@ After approval:
 3. Read existing target files before editing.
 4. Draft the approved skill changes.
 5. Preserve unrelated instructions and existing conventions.
-6. Automatically apply the `unslop` and `humanizer` review to new or updated skills.
+6. Apply the automatic writing quality review above to new or updated skills.
 7. Verify technical accuracy, valid frontmatter, and clear instructions.
 8. Check for duplicate or conflicting guidance.
 9. Write only the approved final files.

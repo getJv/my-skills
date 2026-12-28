@@ -8,6 +8,14 @@ disable-model-invocation: true
 
 Assess whether verified software changes require persistent documentation. A concise `NOT_NEEDED` result is a successful outcome. This skill does not extract general-purpose learnings, maintain implementation maps, or own generated release notes.
 
+## Audience and ownership
+
+Assess project documentation, including architecture, development, operations
+and contributor workflows. Flag consumer-facing gaps for `reflect-public-docs`.
+When working together, split mixed files by reader task and section. Leave
+consumer instructions to that specialist. In a standalone review, include
+public impact in the proposal and respect the approved scope.
+
 ## Select an analysis mode
 
 Use the scope the user supplies. Ask for the missing identifier only when the requested scope cannot be resolved from the active runtime or repository.
