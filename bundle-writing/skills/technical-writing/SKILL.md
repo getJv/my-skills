@@ -20,21 +20,13 @@ Apply this skill in Codex, Antigravity, or any compatible agent runtime. It does
 - Preserve the author's meaning, requirements, and technical decisions.
 - Never invent implementation details or claim verification that did not occur.
 
-## Apply unslop
+## Editorial review
 
-Load and apply the `unslop` skill to documentation written or revised under this skill.
-
-Use the active runtime's skill discovery mechanism to locate `unslop`.
-
-Read its `SKILL.md` and apply its editing rules to the final text.
-
-Do not spawn a separate agent or repeat the writing process solely to apply `unslop`.
-
-If `unslop` is unavailable, report that limitation briefly and continue using the principles in this skill. Do not fetch or install external dependencies automatically.
-
-## Editorial refinement order
-
-For new or revised documentation, first establish technical accuracy and finish the English draft. Then apply `unslop`, apply `humanizer` to applicable English prose, and apply `getjv-finish` as the final editorial pass when the document is within its scope. Locate each skill through the active runtime's discovery mechanism and read its instructions. Keep this to one pass per skill. If a refiner is unavailable, report that limitation and continue with the remaining checks. Do not install dependencies or spawn agents. After refinement, recheck claims, commands, examples, requirements, and protected references against the evidence. Editorial changes never establish technical correctness.
+After technical verification, delegate once to `editorial-review` with the
+technical profile. Respect any stages already completed on this draft.
+If unavailable, report the gap and use installed unslop, humanizer (English
+prose only) and getjv-finish (within scope) in order, skipping missing stages.
+Do not install dependencies. Verify facts and examples again after editing.
 
 ## Language policy
 
@@ -260,8 +252,8 @@ Before delivering the text:
 3. Check structure and heading hierarchy.
 4. Check commands and examples against available evidence.
 5. Remove unnecessary repetition.
-6. Apply `unslop`.
-7. Apply `getjv-finish` as the final editorial pass when the document falls within its scope.
+6. Confirm the editorial review above ran once for revised prose.
+7. Recheck facts and references after any translation.
 8. Preserve project conventions and author intent.
 9. Confirm no unsupported claims were introduced.
 

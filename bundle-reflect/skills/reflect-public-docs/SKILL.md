@@ -7,6 +7,14 @@ description: Create or update public-facing user guides and agent usage skills f
 
 Maintain public documentation distributed with a software product or service: a guide for people and usage skills for agents. This includes applications, libraries, APIs, connection services, and MCP servers. On first use, establish coverage of the product as it exists. On later uses, reflect verified changes in both views while preserving accurate coverage of unchanged behavior. This skill addresses product users and agents using the product; `reflect-docs` assesses broader project documentation impact, including documentation for developers and maintainers.
 
+## Scope and permissions
+
+Own sections for product consumers and agents using the product. Leave contributor
+and maintainer sections to `reflect-docs`. Consult `docsmap` if available, or
+inspect destinations directly. In review mode or under the reflect router,
+return findings before writing. Apply only specifically authorized changes.
+Flag missing coverage for either audience without expanding a narrower request.
+
 ## Discover and reconcile
 
 Identify the target project and scope. Use the active session by default, including relevant uncommitted changes. Review its features, changes, removals, decisions, and unresolved questions. Use only session context available through the runtime; do not search unrelated transcripts. If history is incomplete, say so and inspect the project directly.
@@ -30,6 +38,9 @@ Never invent capabilities, credentials, permissions, or infrastructure. Do not t
 
 Both the user guide and each usage skill must identify the applicable product version. Inspect the project's versioning and release sources. Distinguish a published version, an unreleased revision, and an estimated upcoming version; do not present an estimate as released or infer one from the last tag. If the project has no identifiable versioning, state that the current revision has no versioning. Report uncertainty when the applicable version cannot be established.
 
-Discover and apply `technical-writing` through the active runtime. Follow its editorial sequence: `unslop`, `humanizer` for applicable English prose, and `getjv-finish` when in scope. If any skill is unavailable, report it and continue with the available checks. Follow the user's language instructions and the writing skill's default language.
+Use `technical-writing` for approved documentation. It owns editorial review.
+For separately authored agent instructions use the skill profile of
+`editorial-review`. Never refine the same text twice. Report missing skills,
+continue with available checks and respect the requested language.
 
 After editing, verify claims, configuration, examples, and removals against evidence. Run safe checks when practical; otherwise identify source-only verification. Validate generated skill format. Report changed documents, material gaps, and verification performed. Do not publish or change release automation unless requested.

@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Use when explicitly requested to remove AI-generated writing patterns, filler, generic language, and unnatural formatting while preserving meaning and intended tone. Also use when invoked by the technical-writing skill.
+description: Use when explicitly requested to remove AI-generated writing patterns, filler, generic language, and unnatural formatting while preserving meaning and intended tone. Also use when invoked by technical-writing or editorial-review.
 disable-model-invocation: true
 ---
 
@@ -16,7 +16,7 @@ This skill works independently of any IDE or agent runtime. It can also be invok
 
 Apply this skill only to text the user has asked you to create, edit, or review.
 
-When invoked by `technical-writing`, apply it to the documentation being produced or revised.
+When invoked by `technical-writing` or `editorial-review`, apply it to the documentation being produced or revised.
 
 Do not rewrite unrelated files or expand the task.
 
@@ -145,7 +145,7 @@ When asked to rewrite text, return the complete revised version.
 
 When asked to review text, identify the most relevant problems and suggest corrections.
 
-When invoked by `technical-writing`, apply these rules directly to the document without producing a separate unslop report.
+When invoked by `technical-writing` or `editorial-review`, apply these rules directly to the document without producing a separate unslop report.
 
 Avoid listing every rule applied unless the user explicitly requests an audit.
 

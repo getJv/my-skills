@@ -32,7 +32,7 @@ See the [pstack review](review-pstack-2026-12-17.md) for the initial analysis of
 | Keep | `pr-audit` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/pr-audit/SKILL.md) |
 | Removed | `pr-bump` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/pr-bump/SKILL.md) |
 | Keep | `pr-post-audit` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/pr-post-audit/SKILL.md) |
-| Keep | `reflect` | [Upstream source](https://github.com/backnotprop/pstack/blob/b5041504c48fc9b357237d79e1fb6ebcbfe277ce/skills/reflect/SKILL.md) |
+| Keep | `reflect-learnings` (formerly `reflect`) | [Upstream source](https://github.com/backnotprop/pstack/blob/b5041504c48fc9b357237d79e1fb6ebcbfe277ce/skills/reflect/SKILL.md) |
 | Quarantine | `release` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/release/SKILL.md) |
 | Removed | `release-smoke-test` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/release-smoke-test/SKILL.md) |
 | Keep | `security-audit` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/security-audit/SKILL.md) |

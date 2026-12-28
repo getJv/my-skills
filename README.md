@@ -16,15 +16,42 @@ When comparing upstream changes, use the index to identify new skills and preser
 
 ## Layout
 
-Active skills have top-level directories containing a `SKILL.md` and any supporting files. Quarantined skills retain their files under `quarantine/` for future review. Moving a skill does not disable existing copies, symlinks, or agent configurations, and tools that scan recursively may still discover it. Check each local or remote agent's configured search paths when setting up the collection.
+Active skills live in standalone directories or in a bundle under `skills/<name>/`. Each skill has a `SKILL.md` and optional supporting files. Quarantined skills retain their files under `quarantine/` for future review. Moving a skill does not disable existing copies, symlinks, or agent configurations, and tools that scan recursively may still discover it. Check each local or remote agent's configured search paths when setting up the collection.
 
 The `humanizer` package is vendored from [blader/humanizer](https://github.com/blader/humanizer) at version 5.0.0, without its Git metadata. Review upstream changes before updating the package.
 
+## Install the bundles
+
+[Reflect](bundle-reflect/README.md) uses [Writing](bundle-writing/README.md).
+Their bundle.yaml files describe this collection for maintainers. Runtimes
+discover the individual skills. From the repository root, choose the skill
+directory for your harness and link the direct children only.
+
+```sh
+dest="$HOME/.agents/skills"
+mkdir -p "$dest"
+for src in "$PWD"/bundle-reflect/skills/* "$PWD"/bundle-writing/skills/*; do
+  [ -f "$src/SKILL.md" ] || continue
+  target="$dest/${src##*/}"
+  if [ -e "$target" ] || [ -L "$target" ]; then
+    printf 'Inspect existing installation: %s\n' "$target"
+    continue
+  fi
+  ln -s "$src" "$target"
+done
+```
+
+For upgrades, inspect old links with `readlink`. Remove only confirmed obsolete
+links to the former top-level directories, then rerun the loop. Preserve local
+copies and customizations. Repeat for other configured skill directories and
+restart the harness. Update saved prompts that expect the old `$reflect`
+behavior to use `$reflect-learnings`.
+
 ## Documentation maintenance
 
-- [`reflect-docs`](reflect-docs/SKILL.md) checks an active session, an explicit Git revision range, or a pull request for evidence-backed documentation gaps. It proposes changes read-only and edits only specifically approved proposals through [`technical-writing`](technical-writing/SKILL.md). It uses [`docsmap`](docsmap/SKILL.md) when available, and works through direct repository inspection otherwise.
-- [`docsmap`](docsmap/SKILL.md) maps meaningful documentation purposes, audiences, feature coverage, and related code so agents can find destinations and spot overlap. It does not replace the implementation maps in [`codemap`](codemap/SKILL.md).
-- [`reflect`](reflect/SKILL.md) remains focused on durable agent learnings. Release Please remains responsible for generated changelogs and release outputs.
+- [`reflect-docs`](bundle-reflect/skills/reflect-docs/SKILL.md) checks an active session, an explicit Git revision range, or a pull request for evidence-backed documentation gaps. It proposes changes read-only and edits only specifically approved proposals through [`technical-writing`](bundle-writing/skills/technical-writing/SKILL.md). It uses [`docsmap`](bundle-reflect/skills/docsmap/SKILL.md) when available, and works through direct repository inspection otherwise.
+- [`docsmap`](bundle-reflect/skills/docsmap/SKILL.md) maps meaningful documentation purposes, audiences, feature coverage, and related code so agents can find destinations and spot overlap. It does not replace the implementation maps in [`codemap`](codemap/SKILL.md).
+- [`reflect`](bundle-reflect/skills/reflect/SKILL.md) selects relevant reviews. [`reflect-learnings`](bundle-reflect/skills/reflect-learnings/SKILL.md) focuses on durable agent learnings. [`reflect-public-docs`](bundle-reflect/skills/reflect-public-docs/SKILL.md) maintains product guides and agent usage instructions. Release Please remains responsible for generated changelogs and release outputs.
 
 Example requests:
 
@@ -33,7 +60,7 @@ Example requests:
 - `$reflect-docs review PR #123 in this repository`
 - `$docsmap map documentation for the authentication workflow`
 
-Codex and Antigravity discover workspace skills under `.agents/skills/`. Place or link the selected skill directories there in the consuming workspace. This collection remains in its existing top-level layout and does not alter global skill installations.
+Codex and Antigravity discover workspace skills under `.agents/skills/`. Place or link the selected skill directories there in the consuming workspace. Installing these links does not change other harness directories.
 
 ## Adding a skill
 

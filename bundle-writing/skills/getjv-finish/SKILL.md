@@ -55,7 +55,7 @@ Do not expand the task beyond the requested document.
 
 This skill performs editorial finishing, not content generation or general-purpose prose rewriting.
 
-When invoked by `technical-writing`, assume that the document has already undergone:
+When invoked by `technical-writing` or `editorial-review`, respect the reported status of these prior stages:
 
 1. Technical drafting and verification.
 2. `unslop` refinement.
