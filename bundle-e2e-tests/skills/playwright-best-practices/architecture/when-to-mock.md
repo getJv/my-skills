@@ -381,3 +381,24 @@ test.describe('contract validation', () => {
 | Mock with `page.evaluate()` to stub fetch | Fragile, doesn't survive navigation. | Use `page.route()` which intercepts at network layer. |
 | Copy-paste mocks across files | One API change requires updating many files. | Centralize mocks in fixtures. |
 | Block all network and whitelist | Extremely brittle. Every new endpoint requires update. | Allow all by default. Selectively mock third-party services. |
+
+## Contract-backed local fakes
+
+When a third-party integration cannot be safely or reliably exercised in a test,
+use the narrowest local fake at that boundary, backed by an identified,
+versioned contract or project-owned fixture. Bind any HTTP fake to loopback,
+use synthetic identities and secrets, and fail closed on unexpected routes or
+outbound destinations. Do not import real session cookies or production data.
+Assert the fake actually received the expected request and validate relevant
+request and response behavior, including failure and retry paths. Avoid
+silently passing when no interaction occurred.
+
+Report separately what the fake proves, the contract revision, and what it
+cannot establish, such as provider acceptance, real network behavior or hosted
+OAuth. Contract parity needs independent evidence; a fake that agrees with its
+own fixture is not provider verification. Use an authorized provider sandbox
+or live smoke only when needed and separately permitted. For tests entirely
+within the application, use the actual local services when feasible; do not
+replace the whole system with mocks.
+
+Concept adapted from [GStack digital-twin](https://github.com/garrytan/gstack/blob/be7b4f55e4cc753053c10d79bdc355225bff40fa/digital-twin/SKILL.md).
