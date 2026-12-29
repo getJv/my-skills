@@ -78,16 +78,6 @@ Extract each material contributor claim and attach independent evidence:
 The PR body can help identify intent, but it is never proof. Verify linked issue
 claims separately; one untrusted artifact does not corroborate another.
 
-### Validate a claimed fix
-
-For an in-scope patch, identify the reported behavior, root cause, pinned base
-and patched head. When execution is authorized and safe, use the same inert input
-and controls against each revision; verify the relevant path was reached and
-the expected assertion fails on base and passes on head. Check related callers,
-error paths and legitimate behavior. Separate source-only evidence, build checks
-and actual runtime results; report untested variants and do not claim a fix from
-a test that never exercised the changed path. Concept: [Trail of Bits post-patch validation](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/post-patch-validation).
-
 ## Phase 2: Hostile-Change Gate
 
 Complete this static pass before checking out or executing the PR.
@@ -229,9 +219,13 @@ Review the full diff plus affected surrounding code. Findings should cover:
 5. **Scope and ownership**: code belongs at the right typed/module boundary;
    avoid duplicated policy, speculative abstractions, dead code, and narrow
    special-case towers.
-6. **Tests**: the claimed regression fails on base and passes on head when
-   feasible; include adjacent, negative, failure, rollback, default, and
-   cross-platform cases proportional to risk.
+6. **Tests**: after the hostile-change gate, when execution is authorized and
+   safe, reproduce the claimed regression on the pinned base and head with
+   equivalent inert inputs and controls. Confirm the changed path is reached
+   and the expected assertion fails on base and passes on head when feasible.
+   Include adjacent, negative, failure, rollback, default, and cross-platform
+   cases proportional to risk. Separate source, build and runtime evidence;
+   report untested variants. Concept: [Trail of Bits post-patch validation](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/post-patch-validation).
 7. **Documentation and release metadata**: user-facing surfaces, examples,
    top-level support tables, architecture/config references, migration notes,
    and changelog entries required by the trusted project policy are current.
