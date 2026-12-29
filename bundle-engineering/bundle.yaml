@@ -3,6 +3,7 @@ version: 1
 entrypoint: engineering-review
 skills:
   - engineering-review
+  - implementation-handoff
   - codemap
   - simplify
   - security-audit
