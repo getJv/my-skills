@@ -25,7 +25,8 @@ Default to a read-only audit. Choose one mode.
   remains unverified. Never install dependencies automatically.
 - **review <bundle>** — trace one representative prompt and one out-of-scope
   prompt. Check routing, missing dependencies and permission boundaries.
-  Distinguish static reasoning from a live harness test.
+  Distinguish static reasoning from a live harness test. For material trigger
+  changes, use [trigger-evaluation.md](references/trigger-evaluation.md).
 
 Return prioritized findings with paths, evidence, impact, proposed fixes
 and checks actually performed. A digest match proves only byte equality.
