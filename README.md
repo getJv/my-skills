@@ -1,12 +1,12 @@
 # My Skills
 
-Reusable skills for AI coding agents, curated for my software engineering, game development and documentation workflows.
+Reusable skills for AI coding agents, curated and maintained by [Jhonatan Morais (getJv)](https://github.com/getJv) for software engineering, game development and documentation workflows.
 
 A skill is a directory containing a `SKILL.md` file with instructions and, when needed, reference files, scripts or supporting assets. Bundles group skills by domain. Profiles select what to install for a particular kind of work.
 
 The standalone [Skill Hub](skill-hub/SKILL.md) helps an agent choose skills without reading every instruction file.
 
-[Quick start](#quick-start) · [Skill catalog](#skill-catalog) · [How discovery works](#how-discovery-works) · [Maintaining the collection](#maintaining-the-collection)
+[Quick start](#quick-start) · [Skill catalog](#skill-catalog) · [How discovery works](#how-discovery-works) · [Maintaining the collection](#maintaining-the-collection) · [Acknowledgments](#acknowledgments)
 
 ## Quick start
 
@@ -179,6 +179,7 @@ The Hub and the Skills Handbook use the same catalog metadata.
 | [catalog.yaml](catalog.yaml) | Registers active bundles and standalone skills |
 | `bundle-*/bundle.yaml` | Lists owned skills, entrypoint and bundle dependencies |
 | [capabilities.yaml](capabilities.yaml) | Describes use, avoid conditions, access and skill relationships |
+| [provenance.yaml](provenance.yaml) | Records source revisions, adaptation type and license notices for every active skill |
 | [profiles/](profiles/) | Defines installation selections and exclusions |
 | [skill-hub/references/](skill-hub/references/) | Contains the Hub index, workflows and machine-readable installation index |
 | [docs/skills-handbook.md](docs/skills-handbook.md) | Generated human-readable catalog |
@@ -193,7 +194,7 @@ python3 -I scripts/validate-catalog.py
 python3 -I scripts/test-catalog.py
 ```
 
-The generator updates the capability index, installation index and handbook. Commit those outputs with their source metadata. The [GitHub Actions workflow](.github/workflows/catalog.yml) checks generated indexes, relationship validity, profiles and installation tests. Do not edit generated files by hand or refresh script digests without reviewing the code.
+The generator updates the capability index, installation index, handbook and attribution ledger. Commit those outputs with their source metadata. The [GitHub Actions workflow](.github/workflows/catalog.yml) checks generated indexes, relationship validity, profiles and installation tests. Do not edit generated files by hand or refresh script digests without reviewing the code.
 
 ### Curate new skills
 
@@ -203,8 +204,15 @@ The [review index](docs/index-review.md) records pinned sources and adoption dec
 
 See the [script maintenance guide](scripts/README.md) for execution policies and validation, and the [bundle review reference](bundle-agent-tooling/skills/skill-analyzer/references/bundle-review.md) for the candidate review workflow.
 
-## Attribution
+## Acknowledgments
 
-This collection started from [Fabio Akita's my-skills](https://github.com/akitaonrails/my-skills) and has been adapted for my own workflows. Individual skill directories and the [review index](docs/index-review.md) document their sources and applicable licenses.
+My Skills began with [Fabio Akita's my-skills](https://github.com/akitaonrails/my-skills) and is independently maintained in [getJv/my-skills](https://github.com/getJv/my-skills). Thank you to the authors and communities whose work has informed this collection.
+
+- Original ancestry: [Fabio Akita](https://github.com/akitaonrails/my-skills), [Addy Osmani's agent skills](https://github.com/addyosmani/agent-skills), and [oh-my-opencode-slim](https://github.com/alvinunreal/oh-my-opencode-slim).
+- Engineering and agent workflows: [pstack](https://github.com/backnotprop/pstack), [Superpowers](https://github.com/obra/superpowers), [GStack](https://github.com/garrytan/gstack), [Sentry Skills](https://github.com/getsentry/skills), [Trail of Bits Skills](https://github.com/trailofbits/skills), and [Planning with Files](https://github.com/OthmanAdi/planning-with-files).
+- Testing and writing: [agent-browser](https://github.com/vercel-labs/agent-browser), [Currents Playwright Best Practices](https://github.com/currents-dev/playwright-best-practices-skill), and [Humanizer](https://github.com/blader/humanizer).
+- Game development: [Phaser](https://github.com/phaserjs/phaser), [Phaser Skills](https://github.com/phaserjs/skills), [OpenAI Game Studio](https://github.com/openai/plugins), [fal Skills](https://github.com/fal-ai-community/skills), and [Awesome Gamedev Agent Skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills).
+
+The [attribution ledger](ATTRIBUTIONS.md) maps every active skill to its known sources, pinned revisions, adaptation type and applicable license evidence. It distinguishes adopted material from concepts and references. The [review index](docs/index-review.md) also records candidates that were evaluated but not adopted. Third-party notices remain in their respective directories; unconfirmed licensing is flagged rather than presumed.
 
 The complete [Humanizer](https://github.com/blader/humanizer) 5.0.0 package is preserved in [vendor/humanizer](vendor/humanizer), outside the active bundle discovery paths. The Writing bundle contains its portable skill entrypoint. The validator checks that these copies stay synchronized.

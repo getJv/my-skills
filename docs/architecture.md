@@ -26,9 +26,10 @@ portable prompt and companion metadata are exposed in the writing bundle. The
 validator rejects drift between the portable copy and vendor package.
 
 The same source data generates the Hub index, machine-readable install index
-and human handbook. The validator checks manifest structure, skill ownership,
-relations, profile closure, script access records and SHA-256 digests. CI
-rejects stale generated files. The generator writes only those three outputs.
+and human handbook. Provenance metadata generates the attribution ledger. The validator checks manifest structure, skill ownership,
+relations, profile closure, provenance coverage, retained notice paths,
+script access records and SHA-256 digests. CI
+rejects stale generated files. The generator writes only those four outputs.
 The installer previews by default and changes only recognized links in the
 specified destination when asked to apply.
 

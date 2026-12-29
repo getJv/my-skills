@@ -381,7 +381,7 @@ When invoked by another writing skill:
 
 ## Attribution
 
-Adapted from [akita-finish](https://github.com/akitaonrails/my-skills/tree/master/akita-finish) by Fabio Akita.
+Adapted from [akita-finish](https://github.com/akitaonrails/my-skills/tree/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/akita-finish) by Fabio Akita.
 
 Retains general editorial principles for document structure, paragraph organization, information flow, emphasis, and numerical presentation.
 

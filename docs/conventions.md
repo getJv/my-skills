@@ -12,7 +12,12 @@
   profiles, then regenerate the Hub and handbook as specified in AGENTS.md. Check saved prompts and symlinks on moves.
 - For imports check the [review index](index-review.md), pin the source
   revision and preserve license and local adaptations. Record decisions in
-  the index and material changes in a dated review. Owner decisions govern
+  the index and material changes in a dated review. Update provenance.yaml
+  with source revisions, adoption type, license evidence and notices for every
+  active skill. Keep required notices with installed skills. Distinguish
+  concepts from copied material and flag unconfirmed permissions. Add new
+  contributing repositories to README acknowledgments. Regenerate ATTRIBUTIONS.md
+  with the catalog; do not write it by hand. Owner decisions govern
   removals, rejections and promotion from quarantine.
 - Follow the [script review process](../scripts/README.md) for executable
   content. Validate from the repository root and inspect documentation links.

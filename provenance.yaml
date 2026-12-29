@@ -1,0 +1,415 @@
+# Source ledger for active skills. Review and update with every import or adaptation.
+version: 1
+sources:
+  akita-initial:
+    repository: https://github.com/akitaonrails/my-skills
+    revision: 4e30d48b82cc162960756951340e3ee442f97e04
+    license: Unconfirmed; no root license found at the inherited revision.
+    evidence: Initial inherited tree; docs/review-2026-12-17.md
+  akita-review:
+    repository: https://github.com/akitaonrails/my-skills
+    revision: 2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9
+    license: Unconfirmed; no root license found at the reviewed revision.
+    evidence: docs/index-review.md; later adaptations are not blanket adoption of this snapshot.
+  addy:
+    repository: https://github.com/addyosmani/agent-skills
+    revision: unknown
+    license: Unconfirmed for inherited material.
+    evidence: Historical simplify ancestry credited in the initial Akita README.
+  slim:
+    repository: https://github.com/alvinunreal/oh-my-opencode-slim
+    revision: unknown
+    license: Unconfirmed for inherited material.
+    evidence: Historical codemap and dependency-inspection ancestry credited in the initial Akita README.
+  agent-browser:
+    repository: https://github.com/vercel-labs/agent-browser
+    revision: aff6125c023b810ea3f2e5deec5379e9a4270bdc
+    license: Apache-2.0; upstream LICENSE preserved.
+    evidence: v0.38.1; active SKILL.md matches upstream blob dc9bb54a22e9cd7ad9c982a0fe5ae2e204751b12.
+  pstack-initial:
+    repository: https://github.com/backnotprop/pstack
+    revision: 51534cf6ba81c69ebb734fb66478adc4409b9a31
+    license: MIT; local notices preserved.
+    evidence: docs/review-pstack-2026-12-17.md
+  pstack-later:
+    repository: https://github.com/backnotprop/pstack
+    revision: b5041504c48fc9b357237d79e1fb6ebcbfe277ce
+    license: MIT; local notices preserved.
+    evidence: docs/index-review.md
+  humanizer:
+    repository: https://github.com/blader/humanizer
+    revision: a7d8ee075f06e624024beac0d4485b179a5e16ab
+    license: MIT; vendor and portable LICENSE preserved.
+    evidence: v5.0.0; vendor/humanizer and docs/review-catalog-2026-12-29.md
+  currents:
+    repository: https://github.com/currents-dev/playwright-best-practices-skill
+    revision: 0b75b5835a87de1fdd202ba965f3bc5a27738fdf
+    license: MIT; local copyright and permission notice preserved.
+    evidence: docs/index-review.md
+  superpowers:
+    repository: https://github.com/obra/superpowers
+    revision: 522986dabe61efd8bee711a6ffe30df679cf6195
+    license: MIT; upstream LICENSE checked.
+    evidence: Pinned links in active skill prompts and supporting references.
+  gstack:
+    repository: https://github.com/garrytan/gstack
+    revision: be7b4f55e4cc753053c10d79bdc355225bff40fa
+    license: MIT; upstream LICENSE checked.
+    evidence: Pinned links in active skill prompts and supporting references.
+  sentry:
+    repository: https://github.com/getsentry/skills
+    revision: 6bc9c0e69772c3511c424a063e78f396566927dd
+    license: Apache-2.0 declared in review.
+    evidence: docs/index-review.md; docs/review-sentry-agent-instructions-2026-12-29.md
+  trail-of-bits:
+    repository: https://github.com/trailofbits/skills
+    revision: c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5
+    license: CC BY-SA 4.0 declared in review.
+    evidence: docs/index-review.md; docs/review-property-testing-2026-12-29.md
+  planning-with-files:
+    repository: https://github.com/OthmanAdi/planning-with-files
+    revision: 649f84280672737ae82a93fbf9228352f22524cf
+    license: MIT declared in review.
+    evidence: docs/review-work-continuity-2026-12-29.md
+  phaser:
+    repository: https://github.com/phaserjs/phaser
+    revision: 41be1e462bc600064e498cba370bfa8c5c055a22
+    license: MIT; local notice preserved in phaser-development.
+    evidence: Phaser 4.2.1; docs/review-phaser-2026-12-29.md
+  phaser-skills:
+    repository: https://github.com/phaserjs/skills
+    revision: 85bc9b89dbc6d879ec93c51bfcfe10bb20121b8d
+    license: MIT as recorded in the Phaser review.
+    evidence: docs/review-phaser-2026-12-29.md
+  openai-game-studio:
+    repository: https://github.com/openai/plugins
+    revision: e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3
+    license: MIT declared in manifest; license file not confirmed in reviewed tree.
+    evidence: docs/proposals/2026-12-29-openai-phaser-foundations.md; docs/proposals/2026-12-29-openai-sprite-workflow.md
+  fal:
+    repository: https://github.com/fal-ai-community/skills
+    revision: d002845b98ab6c19757cab9d73f5865407baa940
+    license: MIT declared in reviews.
+    evidence: docs/review-fal-visual-2026-12-29.md; docs/review-fal-sprite-2026-12-29.md
+  awesome-gamedev:
+    repository: https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+    revision: 07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1
+    license: Apache-2.0 with NOTICE as recorded in proposal.
+    evidence: docs/proposals/2026-12-29-awesome-assets.md
+skills:
+  agent-browser:
+    kind: vendored
+    sources:
+    - agent-browser
+    - akita-initial
+    notices:
+    - bundle-testing/skills/agent-browser/LICENSE
+    note: Exact Vercel skill prompt inherited through the original collection; upstream Apache-2.0 license restored.
+  agent-instructions:
+    kind: inspired
+    sources:
+    - sentry
+    notices: []
+    note: Local agent-instructions workflow informed by the reviewed Sentry skill.
+  benchmark-checklist:
+    kind: adapted
+    sources:
+    - pstack-initial
+    notices:
+    - bundle-engineering/skills/benchmark-checklist/LICENSE
+    note: Adapted pstack workflow; local MIT notice retained.
+  codemap:
+    kind: adapted
+    sources:
+    - akita-initial
+    - akita-review
+    - slim
+    notices: []
+    note: Inherited workflow with local changes; later snapshot recorded for review history, not blanket adoption. Confirm
+      redistribution permission for inherited material.
+  configure-goreleaser:
+    kind: local
+    sources: []
+    notices: []
+    note: Collection-specific workflow; no external skill material identified in the reviewed history.
+  configure-husky:
+    kind: local
+    sources: []
+    notices: []
+    note: Collection-specific workflow; no external skill material identified in the reviewed history.
+  configure-pnpm:
+    kind: local
+    sources: []
+    notices: []
+    note: Collection-specific workflow; no external skill material identified in the reviewed history.
+  configure-prettier:
+    kind: local
+    sources: []
+    notices: []
+    note: Collection-specific workflow; no external skill material identified in the reviewed history.
+  configure-release-please:
+    kind: local
+    sources: []
+    notices: []
+    note: Collection-specific workflow; no external skill material identified in the reviewed history.
+  dependency-inspection:
+    kind: adapted
+    sources:
+    - akita-initial
+    - akita-review
+    - slim
+    notices: []
+    note: Inherited workflow with local changes; later snapshot recorded for review history, not blanket adoption. Confirm
+      redistribution permission for inherited material.
+  docsmap:
+    kind: local
+    sources: []
+    notices: []
+    note: Collection-specific workflow; no external skill material identified in the reviewed history.
+  e2e-tests:
+    kind: inspired
+    sources:
+    - superpowers
+    notices: []
+    note: Local end-to-end workflow informed by verification-before-completion.
+  editorial-review:
+    kind: local
+    sources: []
+    notices: []
+    note: Collection-specific workflow; no external skill material identified in the reviewed history.
+  engineering-review:
+    kind: inspired
+    sources:
+    - superpowers
+    - trail-of-bits
+    notices: []
+    note: Local engineering review workflow informed by code review and spec-to-code techniques.
+  fact-check:
+    kind: adapted
+    sources:
+    - akita-initial
+    - akita-review
+    notices: []
+    note: Inherited workflow with local changes; later snapshot recorded for review history, not blanket adoption. Confirm
+      redistribution permission for inherited material.
+  fal-visual-media:
+    kind: inspired
+    sources:
+    - fal
+    notices: []
+    note: Local workflow informed by reviewed fal visual-media skills.
+  getjv-finish:
+    kind: adapted
+    sources:
+    - akita-review
+    notices: []
+    note: Local final-polish workflow adapted from akita-finish; not wholesale adoption of the rejected upstream
+      skill.
+  github-resolution:
+    kind: adapted
+    sources:
+    - akita-initial
+    - akita-review
+    - sentry
+    notices: []
+    note: Inherited workflow with local changes; later snapshot recorded for review history, not blanket adoption. Confirm
+      redistribution permission for inherited material.
+  github-review:
+    kind: local
+    sources: []
+    notices: []
+    note: Collection-specific workflow; no external skill material identified in the reviewed history.
+  humanizer:
+    kind: vendored
+    sources:
+    - humanizer
+    notices:
+    - bundle-writing/skills/humanizer/LICENSE
+    - vendor/humanizer/LICENSE
+    note: Complete upstream package retained; active portable entrypoint synchronized with the vendor copy.
+  implementation-handoff:
+    kind: inspired
+    sources:
+    - superpowers
+    - gstack
+    notices: []
+    note: Local handoff workflow informed by planning and review practices.
+  iss-audit:
+    kind: adapted
+    sources:
+    - akita-initial
+    - akita-review
+    notices: []
+    note: Inherited workflow with local changes; later snapshot recorded for review history, not blanket adoption. Confirm
+      redistribution permission for inherited material.
+  phaser-development:
+    kind: inspired
+    sources:
+    - phaser
+    - phaser-skills
+    - openai-game-studio
+    notices:
+    - bundle-game-development/skills/phaser-development/LICENSE.md
+    note: Local Phaser guidance and game studio design; Phaser notice preserved.
+  playwright-best-practices:
+    kind: adapted
+    sources:
+    - currents
+    - gstack
+    notices:
+    - bundle-testing/skills/playwright-best-practices/LICENSE.md
+    note: Adapted Currents guidance with GStack review references; MIT notice kept with the installable skill.
+  pr-audit:
+    kind: adapted
+    sources:
+    - akita-initial
+    - akita-review
+    - trail-of-bits
+    notices: []
+    note: Inherited workflow with local changes; later snapshot recorded for review history, not blanket adoption. Confirm
+      redistribution permission for inherited material.
+  pr-post-audit:
+    kind: adapted
+    sources:
+    - akita-initial
+    - akita-review
+    notices: []
+    note: Inherited workflow with local changes; later snapshot recorded for review history, not blanket adoption. Confirm
+      redistribution permission for inherited material.
+  project-setup:
+    kind: local
+    sources: []
+    notices: []
+    note: Collection-specific workflow; no external skill material identified in the reviewed history.
+  property-based-testing:
+    kind: inspired
+    sources:
+    - trail-of-bits
+    notices: []
+    note: Local testing workflow based on reviewed property-testing ideas.
+  reflect:
+    kind: inspired
+    sources:
+    - akita-initial
+    notices: []
+    note: Local router replacing the historical OpenCode-specific reflect workflow; predecessor credited, not a claim of retained upstream text.
+  reflect-docs:
+    kind: local
+    sources: []
+    notices: []
+    note: Collection-specific workflow; no external skill material identified in the reviewed history.
+  reflect-learnings:
+    kind: adapted
+    sources:
+    - pstack-later
+    - superpowers
+    notices:
+    - bundle-reflect/skills/reflect-learnings/LICENSE
+    note: Adapted pstack workflow with local changes and subsequent design influences where listed; MIT notice retained.
+  reflect-public-docs:
+    kind: local
+    sources: []
+    notices: []
+    note: Collection-specific workflow; no external skill material identified in the reviewed history.
+  release-automation:
+    kind: local
+    sources: []
+    notices: []
+    note: Collection-specific workflow; no external skill material identified in the reviewed history.
+  release-readiness:
+    kind: adapted
+    sources:
+    - akita-initial
+    - akita-review
+    notices: []
+    note: Inherited workflow with local changes; later snapshot recorded for review history, not blanket adoption. Confirm
+      redistribution permission for inherited material.
+  security-audit:
+    kind: adapted
+    sources:
+    - akita-initial
+    - akita-review
+    - sentry
+    - trail-of-bits
+    notices: []
+    note: Inherited workflow with local changes; later snapshot recorded for review history, not blanket adoption. Confirm
+      redistribution permission for inherited material.
+  sharpen:
+    kind: adapted
+    sources:
+    - pstack-later
+    notices:
+    - bundle-core/skills/sharpen/LICENSE
+    note: Adapted pstack workflow with local changes and subsequent design influences where listed; MIT notice retained.
+  simplify:
+    kind: adapted
+    sources:
+    - akita-initial
+    - akita-review
+    - addy
+    notices: []
+    note: Inherited workflow with local changes; later snapshot recorded for review history, not blanket adoption. Confirm
+      redistribution permission for inherited material.
+  skill-analyzer:
+    kind: inspired
+    sources:
+    - superpowers
+    - gstack
+    notices: []
+    note: Local analyzer with reviewed writing-skills and evaluation references.
+  skill-hub:
+    kind: local
+    sources: []
+    notices: []
+    note: Collection-specific workflow; no external skill material identified in the reviewed history.
+  skill-maintainer:
+    kind: inspired
+    sources:
+    - sentry
+    notices: []
+    note: Local maintenance workflow informed by reviewing skill-writing guidance.
+  sprite-production:
+    kind: inspired
+    sources:
+    - fal
+    - openai-game-studio
+    - awesome-gamedev
+    notices: []
+    note: Local sprite workflow implementing reviewed design proposals.
+  technical-writing:
+    kind: adapted
+    sources:
+    - pstack-later
+    - sentry
+    - trail-of-bits
+    notices:
+    - bundle-writing/skills/technical-writing/LICENSE
+    note: Adapted pstack workflow with local changes and subsequent design influences where listed; MIT notice retained.
+  typescript-best-practices:
+    kind: adapted
+    sources:
+    - pstack-initial
+    notices:
+    - bundle-engineering/skills/typescript-best-practices/LICENSE
+    note: Adapted pstack workflow; local MIT notice retained.
+  unslop:
+    kind: adapted
+    sources:
+    - pstack-later
+    notices:
+    - bundle-writing/skills/unslop/LICENSE
+    note: Adapted pstack workflow with local changes and subsequent design influences where listed; MIT notice retained.
+  verification-planning:
+    kind: adapted
+    sources:
+    - akita-initial
+    - akita-review
+    notices: []
+    note: Inherited workflow with local changes; later snapshot recorded for review history, not blanket adoption. Confirm
+      redistribution permission for inherited material.
+  work-continuity:
+    kind: inspired
+    sources:
+    - planning-with-files
+    notices: []
+    note: Local continuity workflow informed by file-based planning.

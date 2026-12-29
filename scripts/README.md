@@ -3,8 +3,8 @@
 Run from a trusted repository root with Python 3 and PyYAML available to
 the isolated interpreter. No network, Git client or shell subprocess is
 required by the validator. It reads local files and prints counts or a
-diagnostic with nonzero exit status. With --generate it writes only the three
-generated indexes. Validate again after generation.
+diagnostic with nonzero exit status. With --generate it writes only the four
+generated catalog files (including ATTRIBUTIONS.md). Validate again after generation.
 
 ```sh
 python3 -I scripts/validate-catalog.py --generate
