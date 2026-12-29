@@ -11,6 +11,7 @@ See the [pstack review](review-pstack-2026-12-17.md) for the initial analysis of
 | Keep | `phaser-development` | [Phaser 4.2.1 sources](https://github.com/phaserjs/phaser/tree/41be1e462bc600064e498cba370bfa8c5c055a22/skills) · [4.3.0 skills](https://github.com/phaserjs/skills/tree/85bc9b89dbc6d879ec93c51bfcfe10bb20121b8d) · [review](review-phaser-2026-12-29.md) |
 | Keep | `playwright-best-practices` | [Upstream source](https://github.com/currents-dev/playwright-best-practices-skill/tree/0b75b5835a87de1fdd202ba965f3bc5a27738fdf/playwright-best-practices) |
 | Keep | `agent-browser` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/agent-browser/SKILL.md) |
+| Keep | `agent-instructions` | [Sentry agents-md](https://github.com/getsentry/skills/blob/6bc9c0e69772c3511c424a063e78f396566927dd/skills/agents-md/SKILL.md) · [review](review-sentry-agent-instructions-2026-12-29.md) |
 | Rejected | `architect` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/architect/SKILL.md) |
 | Rejected | `akita-finish` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/akita-finish/SKILL.md) |
 | Keep | `benchmark-checklist` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/benchmark-checklist/SKILL.md) |

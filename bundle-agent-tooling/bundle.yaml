@@ -5,6 +5,7 @@ skills:
   - skill-maintainer
   - sharpen
   - skill-analyzer
+  - agent-instructions
   - fal-visual-media
 dependencies: [bundle-writing]
 optional_dependencies: []
