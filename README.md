@@ -1,102 +1,210 @@
-# My skills
+# My Skills
 
-A curated collection of skills for the owner's AI agents. This repository started from [Fabio Akita's my-skills](https://github.com/akitaonrails/my-skills) and is being adapted to the owner's workflows. Individual skills may retain their original assumptions, attribution, and licenses until reviewed and adapted.
+Reusable skills for AI coding agents, curated for my software engineering, game development and documentation workflows.
 
-## Curation
+A skill is a directory containing a `SKILL.md` file with instructions and, when needed, reference files, scripts or supporting assets. Bundles group skills by domain. Profiles select what to install for a particular kind of work.
 
-The [review index](docs/index-review.md) records each skill's status and a pinned source link. The [2026-12-17 review](docs/review-2026-12-17.md) covers the initial collection, the [pstack review](docs/review-pstack-2026-12-17.md) records the analysis of nine additional skills, the [2026-12-20 review](docs/review-2026-12-20.md) records four later pstack imports, and the [2026-12-23 review](docs/review-2026-12-23.md) records the Playwright skill import.
+The standalone [Skill Hub](skill-hub/SKILL.md) helps an agent choose skills without reading every instruction file.
 
-- **Keep** means the owner selected the skill for the collection. Some still have planned improvements.
-- **Quarantine** means further study or adaptation is needed. If needed, quarantined skills are kept under `quarantine/`, outside the active catalog. The previous four were resolved in the [catalog review](docs/review-catalog-2026-12-29.md). Do not install or activate them until they are reviewed and moved back.
-- **Removed** means the owner decided against retaining the skill. Keep its index entry and do not restore or re-review it automatically during upstream comparisons.
-- **Rejected** means the owner reviewed an upstream skill and chose not to import it. Keep its index entry and do not import or re-review it automatically during upstream comparisons.
-- **Pending review** means a newly discovered upstream skill has not yet been evaluated or imported.
+[Quick start](#quick-start) · [Skill catalog](#skill-catalog) · [How discovery works](#how-discovery-works) · [Maintaining the collection](#maintaining-the-collection)
 
-When comparing upstream changes, use the index to identify new skills and preserve existing decisions. Record new review outcomes and source links in the index, and document significant decisions in a dated review. Do not copy upstream updates into the collection without reviewing them.
+## Quick start
+
+You need Git, Python 3 and an agent that can discover local skill directories. Review the repository and keep its checkout in a stable location, since the installer creates symbolic links to that checkout.
+
+1. Clone the repository and enter it.
+
+   ```sh
+   git clone https://github.com/getJv/my-skills.git
+   cd my-skills
+   ```
+
+2. Preview the full profile. This example uses the shared `~/.agents/skills` directory.
+
+   ```sh
+   python3 -I scripts/install-skills.py --profile full --dest "$HOME/.agents/skills"
+   ```
+
+3. Review the proposed links, then apply them.
+
+   ```sh
+   python3 -I scripts/install-skills.py --profile full --dest "$HOME/.agents/skills" --apply
+   ```
+
+4. Start a fresh agent session, check its skill inventory and try this prompt.
+
+   > Use skill-hub to recommend the skills for reviewing a TypeScript API change. Explain the selection without changing any files.
+
+The Hub should recommend relevant skills and check whether the agent can access them. The exact selection depends on the request, the installed profile and the agent's capabilities.
+
+See the [installation guide](docs/installation.md) for user and workspace directories for Codex, Gemini CLI, OpenCode, Claude Code, Antigravity and Hermes.
+
+## Skill catalog
+
+[The Skills Handbook](docs/skills-handbook.md) lists every active skill, when to use it, when to avoid it and expected access. Each bundle also has its own README.
+
+| Bundle | What it covers | Skills |
+| --- | --- | --- |
+| [Core](bundle-core/README.md) | Requirements, planning and continuity across sessions | `sharpen`, `implementation-handoff`, `work-continuity` |
+| [Engineering](bundle-engineering/README.md) | Code reviews, diagnosis, architecture, security, performance and verification | `engineering-review`, `codemap`, `simplify`, `security-audit`, `benchmark-checklist`, `typescript-best-practices`, `dependency-inspection`, `verification-planning` |
+| [Testing](bundle-testing/README.md) | Browser journeys, reproducible tests and properties | `e2e-tests`, `agent-browser`, `playwright-best-practices`, `property-based-testing` |
+| [Game development](bundle-game-development/README.md) | Phaser games, sprite production and optional fal.ai visual generation | `phaser-development`, `sprite-production`, `fal-visual-media` |
+| [GitHub](bundle-github/README.md) | Issues, pull requests, approved resolutions and release readiness | `github-review`, `iss-audit`, `pr-audit`, `pr-post-audit`, `github-resolution`, `release-readiness` |
+| [Project setup](bundle-project-setup/README.md) | Project tooling, hooks and release automation configuration | `project-setup`, `configure-pnpm`, `configure-prettier`, `configure-husky`, `release-automation`, `configure-release-please`, `configure-goreleaser` |
+| [Writing](bundle-writing/README.md) | Technical documentation, editorial review and factual verification | `technical-writing`, `editorial-review`, `unslop`, `humanizer`, `getjv-finish`, `fact-check` |
+| [Reflect](bundle-reflect/README.md) | Durable learnings, technical docs and public product guides | `reflect`, `reflect-learnings`, `reflect-docs`, `reflect-public-docs`, `docsmap` |
+| [Agent tooling](bundle-agent-tooling/README.md) | Skill curation, catalog maintenance and project agent instructions | `skill-analyzer`, `skill-maintainer`, `agent-instructions` |
+
+[Skill Hub](skill-hub/SKILL.md) sits outside the bundles and is included in every profile. Shared skills have one owning bundle and can be used by other bundles.
+
+### Example requests
+
+Use natural language or the direct skill invocation supported by your agent.
+
+| Area | Example request | Start with |
+| --- | --- | --- |
+| Discovery | Find the skills I should use for this task. Recommend them only. | `skill-hub` |
+| Core | Refine this feature request without expanding its scope. | `sharpen` |
+| Engineering | Investigate this latency regression and propose the smallest fix with evidence. | `engineering-review` |
+| Testing | Plan end-to-end coverage for a two-player lobby without launching a browser. | `e2e-tests` |
+| Game development | Diagnose a Phaser scene that leaks resources on restart. | `phaser-development` |
+| GitHub | Audit this open pull request for regressions before merging. | `pr-audit` |
+| Project setup | Configure Release Please and GoReleaser for a Go CLI. | `release-automation` |
+| Writing | Write an installation guide using the current CLI commands and flags. | `technical-writing` |
+| Reflect | Review the latest merged PR for public documentation gaps and propose updates. | `reflect-public-docs` |
+| Agent tooling | Assess an external skill collection for adoption without running its scripts. | `skill-analyzer` |
+
+See [more routing examples](skill-hub/references/workflows.md) for possible complementary skills and actions to avoid.
+
+## How discovery works
+
+The agent can use native skill discovery when the runtime supports it. When the choice is unclear, ask for `skill-hub`. The Hub reads a compact [capability index](skill-hub/references/capabilities.md) with skill names, intended uses, limits, access notes and relationships. It checks what is available and selects only the relevant instructions.
+
+```mermaid
+flowchart TD
+    A["Task"] --> B{"Skill already selected?"}
+    B -->|Yes| C["Chosen skill"]
+    B -->|No| H["Skill Hub"]
+    H --> I["Capability index"]
+    I --> R["Relevant skill or coordinator"]
+    C --> V{"Skill available?"}
+    R --> V
+    V -->|Yes| S["Read selected SKILL.md"]
+    V -->|No| F["Report gap or suggest fallback"]
+    S --> D["Load relevant references or specialists as needed"]
+```
+
+For a recommendation-only request, the Hub explains its selection without doing the work. It should report unavailable skills and use a safe fallback when the task permits. The Hub leaves installation and tool permissions to the user and runtime.
+
+### How bundles work together
+
+Each bundle owns its skills. Coordinators choose relevant specialists within or across bundles, and every specialist can also be selected directly. Required relationships affect profile resolution, while optional and related relationships guide discovery. A coordinator chooses only the necessary specialists.
+
+The manifest dependencies below describe profile composition and optional cross-bundle capabilities. Solid arrows are required bundle dependencies. Dashed arrows indicate optional bundle dependencies.
+
+```mermaid
+flowchart TD
+    R["Reflect"] --> W["Writing"]
+    R -.-> A["Agent tooling"]
+    R -.-> E["Engineering"]
+    A --> W
+    A -.-> C["Core"]
+    E -.-> C
+    E -.-> T["Testing"]
+    T -.-> E
+    G["Game development"] -.-> E
+    G -.-> T
+    H["GitHub"] -.-> E
+    H -.-> T
+    H -.-> P["Project setup"]
+```
+
+For example, `reflect-public-docs` can identify public documentation gaps and propose updates. Once the changes are authorized, `technical-writing` prepares the draft and uses `fact-check` when the verification scope warrants it. After technical verification, `editorial-review` coordinates the applicable stages in order.
+
+```mermaid
+flowchart TD
+    E["editorial-review"] --> U["unslop"]
+    U --> H["humanizer (English prose)"]
+    H --> G["getjv-finish (within scope)"]
+```
+
+The coordinator skips unavailable or inapplicable stages and avoids repeating completed stages. Configuration skills and review skills retain their own permission boundaries. Configuring release automation, for instance, never authorizes publication.
+
+Read the [architecture guide](docs/architecture.md) for the relationship types, catalog structure and profile resolution rules.
+
+## Installation profiles
+
+Choose a profile to install the skills you need. Every profile includes the Hub. The installer selects complete skill directories from the generated index.
+
+| Profile | Intended use |
+| --- | --- |
+| `full` | All active skills |
+| `minimal` | Core and the Hub |
+| `backend` | Backend engineering, testing, GitHub and project setup |
+| `game-dev` | Game development, engineering and testing (fal.ai excluded by default) |
+| `devops` | Engineering, GitHub and project setup |
+| `github-review` | GitHub review, engineering and testing |
+| `skill-curator` | Agent tooling, Core, reflection and writing |
+| `writing` | Writing and reflection |
+| `hub-only` | The Hub only |
+
+With `hub-only`, the agent needs access to a trusted checkout and permission to read the specialist instructions. If your agent requires native activation for those skills, install an appropriate profile.
+
+Preview a different profile at the agent's configured directory.
+
+```sh
+python3 -I scripts/install-skills.py --profile game-dev --dest "$HOME/.agents/skills"
+```
+
+Repeat the command with `--apply` after reviewing the preview.
+
+### Update or migrate an existing installation
+
+Pull changes into the same trusted checkout and rerun the installer. To remove old or out-of-profile links that belong to this checkout, add `--prune` to both the preview and apply commands. The installer preserves unrelated links and existing files or directories. It reports a collision instead of overwriting them.
+
+If you maintain your own loader script, this command prints the selected absolute skill paths.
+
+```sh
+python3 -I scripts/install-skills.py --profile full --list
+```
+
+The installation index contains only active catalog entries. It excludes quarantined material and nested vendor mirrors. Avoid recursively scanning for every `SKILL.md`, which can discover files that are outside the active catalog. For existing links, remote machines and changed skill names, follow the [migration guide](docs/installation.md#migrate-an-existing-load-skill-script).
 
 ## Maintaining the collection
 
-Start with [agent instructions](AGENTS.md), [architecture](docs/architecture.md)
-and [conventions](docs/conventions.md). Check [security policy](SECURITY.md)
-and the [script access matrix](docs/script-registry.md) before running tools.
-The [maintenance guide](scripts/README.md) explains validation and digest review.
-Use `$skill-maintainer audit` for a collection review.
+The Hub and the Skills Handbook use the same catalog metadata.
 
-## Discover and install
+| File | Purpose |
+| --- | --- |
+| [catalog.yaml](catalog.yaml) | Registers active bundles and standalone skills |
+| `bundle-*/bundle.yaml` | Lists owned skills, entrypoint and bundle dependencies |
+| [capabilities.yaml](capabilities.yaml) | Describes use, avoid conditions, access and skill relationships |
+| [profiles/](profiles/) | Defines installation selections and exclusions |
+| [skill-hub/references/](skill-hub/references/) | Contains the Hub index, workflows and machine-readable installation index |
+| [docs/skills-handbook.md](docs/skills-handbook.md) | Generated human-readable catalog |
 
-Start with the [Skills Handbook](docs/skills-handbook.md) or invoke
-`$skill-hub` to find a capability by intent. The catalog includes nine
-domain bundles and a standalone Hub. A profile selects only active skills.
-See [installation and migration](docs/installation.md) for runtime-specific
-directories and instructions for existing loaders.
+When adding, moving, removing or changing a skill, follow [AGENTS.md](AGENTS.md) and the [contribution conventions](docs/conventions.md). Review any script changes against the [security policy](SECURITY.md) and [script access matrix](docs/script-registry.md).
 
-```sh
-python3 -I scripts/install-skills.py --profile full --dest "$HOME/.agents/skills"
-# After reviewing the preview:
-python3 -I scripts/install-skills.py --profile full --dest "$HOME/.agents/skills" --apply
-```
-
-The installer links complete direct skill directories from a stable local
-checkout, including references and assets. It never installs nested vendor
-mirrors. The complete Humanizer package lives in `vendor/humanizer`, outside
-native skill discovery. The writing bundle has its portable entrypoint.
-Humanizer remains vendored from [blader/humanizer](https://github.com/blader/humanizer)
-at version 5.0.0. Review upstream updates before adopting them.
-
-## Bundles
-
-- [core](bundle-core/README.md)
-- [engineering](bundle-engineering/README.md)
-- [testing](bundle-testing/README.md)
-- [game-development](bundle-game-development/README.md)
-- [github](bundle-github/README.md)
-- [project-setup](bundle-project-setup/README.md)
-- [writing](bundle-writing/README.md)
-- [reflect](bundle-reflect/README.md)
-- [agent-tooling](bundle-agent-tooling/README.md)
-
-See [architecture](docs/architecture.md) for routing and [AGENTS.md](AGENTS.md)
-for the required maintenance sequence.
-
-## Documentation maintenance
-
-- [`reflect-docs`](bundle-reflect/skills/reflect-docs/SKILL.md) checks an active session, an explicit Git revision range, or a pull request for evidence-backed documentation gaps. It proposes changes read-only and edits only specifically approved proposals through [`technical-writing`](bundle-writing/skills/technical-writing/SKILL.md). It uses [`docsmap`](bundle-reflect/skills/docsmap/SKILL.md) when available, and works through direct repository inspection otherwise.
-- [`docsmap`](bundle-reflect/skills/docsmap/SKILL.md) maps meaningful documentation purposes, audiences, feature coverage, and related code so agents can find destinations and spot overlap. It does not replace the implementation maps in [`codemap`](bundle-engineering/skills/codemap/SKILL.md).
-- [`reflect`](bundle-reflect/skills/reflect/SKILL.md) selects relevant reviews. [`reflect-learnings`](bundle-reflect/skills/reflect-learnings/SKILL.md) focuses on durable agent learnings. [`reflect-public-docs`](bundle-reflect/skills/reflect-public-docs/SKILL.md) maintains product guides and agent usage instructions. Release Please remains responsible for generated changelogs and release outputs.
-
-Example requests:
-
-- `$reflect-docs review this active development session in the current repository`
-- `$reflect-docs review HEAD~5..HEAD`
-- `$reflect-docs review PR #123 in this repository`
-- `$docsmap map documentation for the authentication workflow`
-
-Codex and Antigravity discover workspace skills under `.agents/skills/`. Place or link the selected skill directories there in the consuming workspace. Installing these links does not change other harness directories.
-
-## Adding a skill
-
-Choose its owning bundle, create the direct skill directory, update the bundle
-manifest, capabilities.yaml and relevant profile/relationship metadata. Record
-curation and provenance. Run the generation, verification and routing checks
-in [AGENTS.md](AGENTS.md). Commit source and generated outputs together.
-
-## Skill assessment
-
-[`skill-analyzer`](bundle-agent-tooling/skills/skill-analyzer/SKILL.md) inventories and assesses candidate skills before adoption. It supports individual skills, bundles, and upstream comparisons. It treats candidate files as untrusted and prepares proposals without applying them.
-
-Example requests:
-
-- `$skill-analyzer assess ./candidate-skill for this collection` (individual; defaults to `propose`).
-- `$skill-analyzer scan ./candidate-repository` (bundle; defaults to `scan`).
-- `$skill-analyzer review upstream changes since the previously reviewed revision for ./candidate-repository` (upstream; defaults to `review`).
-
-The `scan`, `review`, and `propose` modes can be explicitly selected. A scan is initial triage, not a complete security assessment. Configure preferred models and fallbacks in [`models.yaml`](bundle-agent-tooling/skills/skill-analyzer/config/models.yaml). The skill checks the active runtime's available models where supported, respects explicit overrides, and falls back to an authorized compatible model or sequential work when appropriate. Model availability and runtime confirmation must be reported separately.
-
-For a local static inventory, run:
+With Python 3 and PyYAML available, run these commands from the repository root after reviewing changes.
 
 ```sh
-python3 bundle-agent-tooling/skills/skill-analyzer/scripts/inventory.py /path/to/candidate
-python3 bundle-agent-tooling/skills/skill-analyzer/scripts/inventory.py /path/to/candidate --json
+python3 -I scripts/validate-catalog.py --generate
+python3 -I scripts/validate-catalog.py
+python3 -I scripts/test-catalog.py
 ```
 
-The inventory reports observations without executing candidate content; its limits and exit codes are documented in the [bundle review reference](bundle-agent-tooling/skills/skill-analyzer/references/bundle-review.md). Analyzer recommendations are distinct from the owner's curation decisions.
+The generator updates the capability index, installation index and handbook. Commit those outputs with their source metadata. The [GitHub Actions workflow](.github/workflows/catalog.yml) checks generated indexes, relationship validity, profiles and installation tests. Do not edit generated files by hand or refresh script digests without reviewing the code.
+
+### Curate new skills
+
+Use [skill-analyzer](bundle-agent-tooling/skills/skill-analyzer/SKILL.md) for external candidates and [skill-maintainer](bundle-agent-tooling/skills/skill-maintainer/SKILL.md) to audit this collection. The analyzer can assess individual skills, scan bundles, compare upstream changes and propose adaptations without executing candidate content. See its [model configuration](bundle-agent-tooling/skills/skill-analyzer/config/models.yaml) for preferences and fallbacks.
+
+The [review index](docs/index-review.md) records pinned sources and adoption decisions. Kept skills may need further adaptation. Quarantined and pending candidates stay outside activation. Removed and rejected decisions remain recorded to prevent accidental reintroduction.
+
+See the [script maintenance guide](scripts/README.md) for execution policies and validation, and the [bundle review reference](bundle-agent-tooling/skills/skill-analyzer/references/bundle-review.md) for the candidate review workflow.
+
+## Attribution
+
+This collection started from [Fabio Akita's my-skills](https://github.com/akitaonrails/my-skills) and has been adapted for my own workflows. Individual skill directories and the [review index](docs/index-review.md) document their sources and applicable licenses.
+
+The complete [Humanizer](https://github.com/blader/humanizer) 5.0.0 package is preserved in [vendor/humanizer](vendor/humanizer), outside the active bundle discovery paths. The Writing bundle contains its portable skill entrypoint. The validator checks that these copies stay synchronized.
