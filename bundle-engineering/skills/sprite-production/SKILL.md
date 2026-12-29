@@ -23,4 +23,4 @@ For a requested model-derived workflow, see [model-to-sprites.md](references/mod
 - “Optimize the Three.js renderer” -> out of scope; do not start an image task.
 - “Review this animation” -> inspect supplied material and report evidence; do not regenerate or change it unless requested.
 
-See [asset-review.md](references/asset-review.md) for a compact handoff and review checklist.
+See [asset-review.md](references/asset-review.md) for a compact handoff and review checklist. For requested equipment, tiles or layered scenes, see [world-and-equipment.md](references/world-and-equipment.md).
