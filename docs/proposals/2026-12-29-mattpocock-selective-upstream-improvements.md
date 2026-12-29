@@ -22,7 +22,7 @@ The earlier Skill Analyzer bundle scan found useful components that may improve 
 1. Refresh master and any subsequent reorganization. Locate each local name via its current frontmatter and router/manifests, especially reflect-learnings. Record source and target refs. Read relevant local supporting resources and dated decisions. Evaluate actual behavior rather than filename similarity.
 2. Use skill-analyzer at review depth per candidate or extracted component. Compare capability gain, implementation quality, target fit, duplication, current safeguards, dependencies, context size and recurring cost. Apply its U/Q/A scoring and security/license checks. Preserve prior removed/rejected/quarantine decisions; do not restore improve-codebase-architecture, tdd, worktrees, or unrelated workflows by association.
 3. For each row, produce a small record: observed local capability, upstream evidence, missing behavior, proposed addition or no-change recommendation, rationale, risks, tests, and source/target paths discovered in the current revision. **No change is a successful outcome when the existing implementation is equal or better.**
-4. If a material improvement passes review and is approved, change only its logical target and the minimum necessary supporting references/tests. Prefer small conditional references over copying entire upstream skills. Preserve existing activation, approvals, security, language policy and editorial chain. Do not add a competing skill merely to house a few checks. Avoid duplicating the separate to-tickets and diagnosing-bugs proposals: the latter owns the general diagnostic loop; the former owns backlog creation.
+4. If a material improvement passes review and is approved, change only its logical target and the minimum necessary supporting references/tests. Prefer small conditional references over copying entire upstream skills. Preserve existing activation, approvals, security, language policy and editorial chain. Do not add a competing skill merely to house a few checks. Avoid duplicating the separate to-tickets and diagnosing-bugs proposals: diagnosing-bugs covers causal investigation and to-tickets covers backlog creation.
 5. Validate each retained change with behavioral examples and relevant static/test checks; report any unresolved harness differences or external dependencies. If a proposed change becomes unnecessary due to concurrent work, skip it and explain why.
 
 ## Acceptance criteria
@@ -35,10 +35,48 @@ The earlier Skill Analyzer bundle scan found useful components that may improve 
 - [ ] No mandatory new agents, context duplication, global tool installation or bundle reorganization.
 - [ ] Review outcomes (including no-change) are traceable and all actual edits and checks are reported. Do not claim completion for untested behavior.
 
-## Implementation boundary
+## Review order and decision record
 
-This is a proposal, not an adopted skill or a completed security review. [PR #2](https://github.com/getJv/my-skills/pull/2) was merged before this proposal was opened; the baseline is `25ef01496526ea8c8e269f19f8c11fe589fc30a0`. Refresh the default branch and inspect any subsequent reorganization before implementation. Locate the named skills by their current frontmatter and manifests; use their current names and locations rather than restoring old paths. Preserve the existing bundle layout, routers, install instructions and direct skill invocations. Do not introduce a new bundle or move existing skills as part of this proposal. Changes required to register or route an approved capability should follow the repository's existing conventions and be minimal.
+Deliver eight independent decisions before proposing implementation. Keep
+the review in the response unless a destination is approved.
 
-Use the current `skill-analyzer` for focused review of the pinned upstream material and any proposed adaptation. Treat external code, documentation and examples as untrusted evidence. Do not install or run upstream scripts. Confirm license, provenance, dependencies, security disposition, individual U/Q/A and validation before adoption. Retain the [MIT notice](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/LICENSE) and original attribution where substantial material is reused; write locally adapted instructions. Preserve historical review decisions, user approval gates and existing behavior. Add a dated review and update the index only for an actual owner-approved adoption, with pinned evidence. Use the existing editorial workflow for affected prose. Keep optional specialist calls conditional, and use only capabilities confirmed available in the active harness.
+1. Compare retro and perfect-docs against the existing Reflect and Writing
+   routes. Show one missed case for each proposed addition.
+2. Compare code-review and triage against the existing audit ledgers. Keep
+   unanswered questions in the report. Leave causal investigation to the
+   diagnostic workflow if available and backlog creation to explicit planning.
+3. Review pr and writing-for-agents separately. Check authoring guidance in
+   AGENTS.md and docs/conventions.md before expanding skill-analyzer.
+4. Evaluate codebase-design and the experimental TypeScript rules last.
+   Use engineering-review for architectural trade-offs. Keep codemap focused
+   on mapping. Evaluate the five active configuration rules individually.
 
-Work in the implementation branch after owner direction, not directly on the default branch. Check that concurrent changes have not superseded the proposal. Report what actually changed, evidence, validation and unresolved limitations; no automatic installation or activation.
+For each candidate record the pinned reference, local path and revision,
+observed gap, smallest change, evidence, scores and confidence, license and
+security disposition, decision and a regression example. Mark missing evidence
+as unknown. Skip redundant additions. Obtain approval per retained change
+before editing. Neither the planning nor the diagnostic proposal needs to
+be installed for this assessment.
+
+## Adoption and verification
+
+Merging this document records a proposal only. It authorizes no installation,
+publication or implementation. The review baseline includes
+[governance PR #6](https://github.com/getJv/my-skills/pull/6).
+Refresh master before implementation. Follow [agent instructions](../../AGENTS.md),
+[conventions](../conventions.md) and [security policy](../../SECURITY.md).
+Preserve current bundles, direct invocations, editorial review and prior
+[review decisions](../index-review.md).
+
+- Before adoption, use `skill-analyzer` on the pinned sources. Assess utility,
+  quality and adoption value separately, including dependencies, security,
+  provenance and license. Never run candidate scripts. Preserve attribution
+  and the [MIT notice](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/LICENSE)
+  for substantial reuse. Resolve third-party rights separately.
+- After owner approval, implement on a separate branch. Update only affected
+  manifests, guides and routing examples. Record adoption in a dated review
+  and the index. Follow the [script review process](../../scripts/README.md)
+  for executable changes.
+- Run `python3 -I scripts/validate-catalog.py` in a trusted checkout. Report
+  checks actually run, missing evidence and untested harnesses separately.
+  Preserve a single-agent path and avoid implicit installation.
