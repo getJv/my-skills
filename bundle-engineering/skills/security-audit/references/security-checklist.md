@@ -111,6 +111,9 @@ reviewed with evidence, or finding.
 - Minimize data collection and model/provider context.
 - Sanitize before persistence/transport/logging, not after.
 - Redact nested and structured fields, not only obvious string patterns.
+- Trace secret-bearing objects through generated and explicit representations to
+  every reachable log, trace, error, response and export sink. See
+  [secret-serialization.md](secret-serialization.md).
 - Protect exports/backups and avoid insecure default destinations.
 - Make cross-border/external provider disclosure visible where relevant.
 - Test deletion/retention and user/tenant separation.
