@@ -11,3 +11,13 @@ For each relevant event and job, trace:
 5. Report a finding only with an evidenced path, required actor/control, reachable sensitive operation and impact; classify missing configuration as uncertain. Prefer safe static evidence and synthetic fixtures. Do not trigger production workflows or expose credentials during review.
 
 Inspired by [Sentry GHA review](https://github.com/getsentry/skills/blob/6bc9c0e69772c3511c424a063e78f396566927dd/skills/gha-security-review/SKILL.md); independently written, no upstream scripts copied.
+
+## AI agents in CI
+
+If a job invokes an agent, trace user-controlled issue/PR text, logs, artifacts,
+repository files and indirect environment values into its prompt or tools.
+Inspect referenced local actions and reusable workflows, tool permissions,
+credential exposure, sandbox and output handling. An allowlist alone does not
+prove containment. Assess actual settings, actor authority and reachable effects;
+report unresolved paths as unknown. Do not run external workflows or submit
+synthetic prompts to production. Concept: [Trail of Bits agentic-actions-auditor](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/agentic-actions-auditor).
