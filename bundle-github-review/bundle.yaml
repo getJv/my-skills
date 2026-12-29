@@ -5,6 +5,7 @@ skills:
   - github-review
   - iss-audit
   - pr-audit
+  - pr-writer
   - pr-post-audit
   - github-resolution
 dependencies: []
