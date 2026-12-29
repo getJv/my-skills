@@ -391,3 +391,27 @@ test("chat messages sync between users", async ({ browser }) => {
 
 - **Authentication**: See [fixtures-hooks.md](../core/fixtures-hooks.md) for auth setup
 - **WebSockets**: See [websockets.md](../browser-apis/websockets.md) for real-time mocking
+
+## Interrupted shared-state handoffs
+
+When the project has two or more actors or processes depending on a shared
+outcome, identify the operation, the shared invariant, its owner and the
+consequence of disagreement before selecting tests. Trace the state before and
+after each relevant handoff using the real project contracts. Choose only
+failure cases supported by that flow: cancellation and retry, duplicated or
+out-of-order delivery, expiration or competing updates, and restart/recovery.
+Use isolated identities and disposable data; bound retries and wait for
+observable state rather than a fixed sleep. Assert the durable outcome and each
+relevant actor's view, including whether the operation happens at most or
+exactly once when the actual contract promises that behavior. Do not invent an
+exactly-once guarantee.
+
+For complex interleavings, use deterministic scheduling or an independent
+small reference model when practical. Record the seed and minimized failing
+trace. If the harness cannot control an interruption, report that gap instead of
+claiming coverage. A multiplayer example: disconnect one player after an
+accepted action, reconnect, and check both clients and the authoritative state
+agree without duplicating effects; adapt the expected result to the game's real
+contract. A single-user static page does not need this workflow.
+
+Concept adapted from [GStack test-audit](https://github.com/garrytan/gstack/blob/be7b4f55e4cc753053c10d79bdc355225bff40fa/test-audit/SKILL.md).
