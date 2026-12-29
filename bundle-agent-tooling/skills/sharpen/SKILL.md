@@ -48,6 +48,18 @@ The rewritten prompt should:
 - Leave product decisions and subjective preferences to the user.
 - Avoid introducing unnecessary frameworks, dependencies, or complexity.
 
+## Ambiguous design requests
+
+When a design choice is genuinely unresolved, identify the relevant evidence
+that the eventual implementing agent should inspect, the goal, constraints and
+non-goals. State the smallest consequential open decision and its tradeoffs;
+leave it to the user rather than choosing a product preference. Suggest a
+bounded experiment in the rewritten prompt only if it can resolve that
+uncertainty. Keep this skill's rewrite-only boundary; do not inspect or run the
+experiment on behalf of the task.
+
+Concept: [brainstorming](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/brainstorming/SKILL.md).
+
 ## Reference preservation
 
 Preserve all user-provided references exactly as supplied,
