@@ -42,3 +42,21 @@ checks old and new behavior. Do not assume consumers or removal dates that
 the project evidence does not establish.
 
 Concept: [Superpowers writing-plans](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-plans/SKILL.md).
+
+## Recovery across shared handoffs
+
+For a proposed change with multiple actors or services that share a durable
+outcome, identify the actual participants, state owner, contract and concrete
+harm if they disagree. Trace the handoffs and consider what survives an
+interruption, how retries and duplicate delivery are handled, and how recovery
+is verified. State assumptions and open design choices rather than prescribing
+an unsupported guarantee. Add only relevant checks to the implementation plan;
+include each check's expected behavior, failure it detects and what it cannot
+prove. Skip this analysis for a simple stateless change without such a boundary.
+
+Example: for a queue worker, identify the acknowledgment and persistence
+boundary before proposing a restart/retry test. A mocked queue does not prove a
+real broker's delivery semantics. Planning remains read-only and does not run
+these checks.
+
+Concepts adapted from [GStack plan-eng-review](https://github.com/garrytan/gstack/blob/be7b4f55e4cc753053c10d79bdc355225bff40fa/plan-eng-review/sections/checklist.md) and [spec](https://github.com/garrytan/gstack/blob/be7b4f55e4cc753053c10d79bdc355225bff40fa/spec/SKILL.md).
