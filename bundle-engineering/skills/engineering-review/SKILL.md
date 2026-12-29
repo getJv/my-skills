@@ -23,3 +23,16 @@ artifacts or run expensive benchmarks implicitly. Separate observed problems
 from hypotheses. Rank findings by impact and confidence, cite code, compare
 viable fixes and give a verification plan. For authorized edits preserve
 unrelated behavior and report checks actually run.
+
+## Review brief for changes
+
+For a requested change review, establish the entire change range using pinned
+base and head revisions when available, rather than only the last commit. Record
+the requested requirements, explicit non-goals, constraints and existing
+verification evidence. Inspect the complete relevant diff and surrounding
+code. Do not treat plausible but unstated requirements as agreed scope; report
+material uncertainties. If revisions or the complete diff are unavailable,
+report the limitation and avoid a whole-change approval claim. Use direct
+inspection when no reviewer agent is available.
+
+Concept: [requesting-code-review](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/SKILL.md).
