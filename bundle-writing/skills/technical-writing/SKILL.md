@@ -20,6 +20,16 @@ Apply this skill in Codex, Antigravity, or any compatible agent runtime. It does
 - Preserve the author's meaning, requirements, and technical decisions.
 - Never invent implementation details or claim verification that did not occur.
 
+## Review walkthroughs
+
+When explicitly asked for a review walkthrough, inspect the complete requested
+diff at pinned base and head. Group changes in an order that explains behavior,
+link each observation to actual files and lines, and distinguish observations,
+questions and unverified claims. State scope and validation gaps. Provide a
+navigable document or HTML only if requested and a suitable rendering method is
+available; do not upload, publish or post it without authorization. A walkthrough
+does not substitute for a security or correctness audit. Concept: [Trail of Bits review-walkthrough](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/review-walkthrough).
+
 ## Editorial review
 
 After technical verification, delegate once to `editorial-review` with the
