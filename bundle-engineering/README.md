@@ -14,3 +14,4 @@ Manual routing check — `$engineering-review review this TypeScript throughput 
 - [`implementation-handoff`](skills/implementation-handoff/SKILL.md) prepares technical handoffs for agreed complex work; it does not create tickets or execute changes.
 - [`phaser-development`](skills/phaser-development/SKILL.md) implements or reviews Phaser game code using the project's actual engine version.
 - [`sprite-production`](skills/sprite-production/SKILL.md) produces or reviews 2D game assets and animation handoffs.
+- [`property-based-testing`](skills/property-based-testing/SKILL.md) designs and reviews properties over input domains.
