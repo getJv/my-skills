@@ -128,6 +128,9 @@ Apply whenever corresponding files exist, regardless of application language.
 - GitHub Actions/CI: least permissions, no secrets with untrusted checkout,
   cautious `pull_request_target`, quote event data, pin actions per policy,
   isolate caches/artifacts, protect environments, and separate build/publish.
+- For a GitHub Actions review, trace each relevant event, actor-controlled input,
+  execution context, token/OIDC rights, secrets and downstream artifact/cache
+  use as described in [github-actions-boundaries.md](github-actions-boundaries.md).
 - Docker: trusted bases/digests, non-root, minimal capabilities, no host socket or
   sensitive mounts, safe build args/secrets, copy scope, healthcheck, network,
   read-only/rootfs/temp needs, and multi-stage artifact provenance.
