@@ -12,3 +12,4 @@ Manual routing check — `$engineering-review review this TypeScript throughput 
 - [`typescript-best-practices`](skills/typescript-best-practices/SKILL.md)
 
 - [`implementation-handoff`](skills/implementation-handoff/SKILL.md) prepares technical handoffs for agreed complex work; it does not create tickets or execute changes.
+- [`phaser-development`](skills/phaser-development/SKILL.md) implements or reviews Phaser game code using the project's actual engine version.
