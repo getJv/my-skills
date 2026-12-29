@@ -12,7 +12,7 @@ Use an existing relevant testing skill or a small direct specialist after the im
 
 - Boot to the first actionable screen; exercise core actions and relevant screen transitions.
 - Inspect HUD/readability on canvas, visual states, sprite alignment, feedback, input/focus, menus, pause/resume and screen resizing. Inspect accessibility/reduced motion when supported.
-- For multiplayer, use isolated contexts and assert each relevant player's observed result. Reuse existing E2E evidence; [PR #15](https://github.com/getJv/my-skills/pull/15) separately proposes interruption/recovery tests and is not assumed merged.
+- For multiplayer, use isolated contexts and assert each relevant player's observed result. Reuse existing E2E evidence; [PR #15](https://github.com/getJv/my-skills/pull/15) added interruption/recovery test guidance; verify its current form before extending it.
 - Prefer existing project automation. Capture screenshots or recordings only when available and authorized, exclude secrets, and state what visual evidence could not establish. If canvas visual inspection is unavailable, do not claim visual correctness; offer a feasible manual verification path.
 - Report each issue with reproducible steps, environment, severity, observed/expected behavior, evidence and likely subsystem only when supported. Separate failures, hypotheses and untested states.
 
