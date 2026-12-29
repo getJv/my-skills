@@ -26,4 +26,4 @@ Sources: [Phaser 2D](https://github.com/openai/plugins/blob/e9ae26d8afef9899c8e7
 
 The plugin manifest declares MIT, while the review did not locate a license file in the examined tree. Confirm the applicable notice and any third-party rights before copying substantial source. Sibling and shared upstream references must be resolved, not blindly copied. No upstream scripts or default setup should run during analysis. This document proposes behavior only; it creates no skill, changes no bundle and performs no installation.
 
-The existing [PR #15](https://github.com/getJv/my-skills/pull/15) proposes interruption/retry tests and remains independent; check its current state during implementation.
+The existing [PR #15](https://github.com/getJv/my-skills/pull/15) added interruption/retry test guidance and remains independent; inspect its current form during implementation.
