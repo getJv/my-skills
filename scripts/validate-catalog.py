@@ -1,4 +1,6 @@
 """Validate direct skill discovery and bundle dependencies with PyYAML."""
+import hashlib
+import os
 from pathlib import Path
 import yaml
 
@@ -14,6 +16,63 @@ def read(path):
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     require(data["version"] == 1, f"Unsupported version in {path}")
     return data
+
+
+SCRIPT_TYPES = set(".py .pyw .sh .bash .zsh .fish .js .mjs .cjs .ts .tsx .jsx "
+                   ".rb .pl .php .lua .ps1 .bat .cmd".split())
+
+
+def discover_scripts():
+    """Inspect file names, modes and shebangs without importing any script."""
+    def fail(error):
+        raise error
+
+    for folder, dirs, files in os.walk(ROOT, onerror=fail):
+        base = Path(folder)
+        dirs[:] = sorted(set(dirs) - {".git", ".venv", "__pycache__", "node_modules"})
+        for name in dirs + files:
+            path = base / name
+            require(not path.is_symlink(), f"Review symlink separately: {path}")
+        for name in sorted(files):
+            path = base / name
+            require(path.is_file(), f"Unsupported file: {path}")
+            with path.open("rb") as stream:
+                header = stream.read(2)
+            if (path.suffix.lower() in SCRIPT_TYPES or header == b"#!"
+                    or path.stat().st_mode & 0o111 or ".husky" in path.parts):
+                yield path.relative_to(ROOT).as_posix()
+
+
+def validate_scripts(skills):
+    entries = read(ROOT / "scripts/registry.yaml")["scripts"]
+    registered = set()
+    discovered = set(discover_scripts())
+    for item in entries:
+        name = item["path"]
+        require(name not in registered, f"Duplicate script: {name}")
+        registered.add(name)
+        require(name in discovered, f"Stale script registration: {name}")
+        parts = Path(name).parts
+        blocked = parts[0] == "quarantine"
+        owner = parts[1] if blocked else "repository"
+        if parts[0].startswith("bundle-") and parts[1] == "skills":
+            owner = parts[2]
+            require(owner in skills, f"Unknown skill: {owner}")
+        require(item["owner"] == owner, f"Wrong owner: {name}")
+        require(item["policy"] in {"local", "scoped", "review", "blocked"}
+                and blocked == (item["policy"] == "blocked"), f"Invalid policy: {name}")
+        for key in ("purpose", "runtime", "arguments", "reads", "writes",
+                    "processes", "fallback"):
+            require(isinstance(item.get(key), str) and item[key].strip(),
+                    f"Missing {key}: {name}")
+        for key in ("network", "credentials"):
+            require(item.get(key) in ("none", "possible", "required"),
+                    f"Invalid {key}: {name}")
+        digest = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+        require(item["sha256"] == digest, f"Review changed script: {name}")
+    require(registered == discovered,
+            f"Unregistered scripts: {sorted(discovered - registered)}")
+    print(f"Validated {len(entries)} script records including quarantine")
 
 
 def validate():
@@ -57,6 +116,7 @@ def validate():
 
     for name in graph:
         visit(name, [])
+    validate_scripts(seen)
     print(f"Validated {len(graph)} bundles and {len(seen)} skills")
 
 

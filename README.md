@@ -14,6 +14,14 @@ The [review index](docs/index-review.md) records each skill's status and a pinne
 
 When comparing upstream changes, use the index to identify new skills and preserve existing decisions. Record new review outcomes and source links in the index, and document significant decisions in a dated review. Do not copy upstream updates into the collection without reviewing them.
 
+## Maintaining the collection
+
+Start with [agent instructions](AGENTS.md), [architecture](docs/architecture.md)
+and [conventions](docs/conventions.md). Check [security policy](SECURITY.md)
+and the [script access matrix](docs/script-registry.md) before running tools.
+The [maintenance guide](scripts/README.md) explains validation and digest review.
+Use `$skill-maintainer audit` for a collection review.
+
 ## Layout
 
 Active skills live in standalone directories or in a bundle under `skills/<name>/`. Each skill has a `SKILL.md` and optional supporting files. Quarantined skills retain their files under `quarantine/` for future review. Moving a skill does not disable existing copies, symlinks, or agent configurations, and tools that scan recursively may still discover it. Check each local or remote agent's configured search paths when setting up the collection.
@@ -31,8 +39,8 @@ The `humanizer` package is vendored from [blader/humanizer](https://github.com/b
 - [bundle-release-automation](bundle-release-automation/README.md)
 - [bundle-writing](bundle-writing/README.md)
 
-Run `python3 scripts/validate-catalog.py` with PyYAML installed to check
-[catalog.yaml](catalog.yaml), direct skill names and dependency cycles.
+Run `python3 -I scripts/validate-catalog.py` with PyYAML installed to check
+[catalog.yaml](catalog.yaml), direct skill names, dependency cycles, script coverage and SHA-256 digests.
 Each bundle lists its direct children. A null entrypoint means you choose a
 specialist directly. Optional dependencies add capabilities when installed.
 Keep the vendored Humanizer mirror and quarantine outside discovery.
