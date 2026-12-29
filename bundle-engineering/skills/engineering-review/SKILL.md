@@ -24,6 +24,17 @@ from hypotheses. Rank findings by impact and confidence, cite code, compare
 viable fixes and give a verification plan. For authorized edits preserve
 unrelated behavior and report checks actually run.
 
+## Trace a specification to code
+
+When asked to verify an authoritative specification, first identify its version,
+scope and actual authority. Extract discrete testable requirements and trace
+each to implementation and evidence. Record supported, contradicted, missing,
+undocumented behavior, or unknown; an undocumented behavior is not automatically
+a defect. Check callers, constraints and negative cases, and distinguish stale
+documentation from implementation defects. Do not invent requirements or claim
+coverage for unchecked requirements. Report the mapping and unresolved items
+without modifying files in review mode. Concept: [Trail of Bits spec-to-code](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/spec-to-code-compliance).
+
 ## Review brief for changes
 
 For a requested change review, establish the entire change range using pinned
