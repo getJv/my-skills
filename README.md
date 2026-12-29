@@ -20,17 +20,36 @@ Active skills live in standalone directories or in a bundle under `skills/<name>
 
 The `humanizer` package is vendored from [blader/humanizer](https://github.com/blader/humanizer) at version 5.0.0, without its Git metadata. Review upstream changes before updating the package.
 
+## Bundle catalog
+
+- [bundle-agent-tooling](bundle-agent-tooling/README.md)
+- [bundle-e2e-tests](bundle-e2e-tests/README.md)
+- [bundle-engineering](bundle-engineering/README.md)
+- [bundle-github-review](bundle-github-review/README.md)
+- [bundle-project-setup](bundle-project-setup/README.md)
+- [bundle-reflect](bundle-reflect/README.md)
+- [bundle-release-automation](bundle-release-automation/README.md)
+- [bundle-writing](bundle-writing/README.md)
+
+Run `python3 scripts/validate-catalog.py` with PyYAML installed to check
+[catalog.yaml](catalog.yaml), direct skill names and dependency cycles.
+Each bundle lists its direct children. A null entrypoint means you choose a
+specialist directly. Optional dependencies add capabilities when installed.
+Keep the vendored Humanizer mirror and quarantine outside discovery.
+
 ## Install the bundles
 
 [Reflect](bundle-reflect/README.md) uses [Writing](bundle-writing/README.md).
 Their bundle.yaml files describe this collection for maintainers. Runtimes
 discover the individual skills. From the repository root, choose the skill
-directory for your harness and link the direct children only.
+directory for your harness and link the direct children only. This example
+installs all bundles. To install a subset, replace the glob with selected
+bundle paths and include their dependencies.
 
 ```sh
 dest="$HOME/.agents/skills"
 mkdir -p "$dest"
-for src in "$PWD"/bundle-reflect/skills/* "$PWD"/bundle-writing/skills/*; do
+for src in "$PWD"/bundle-*/skills/*; do
   [ -f "$src/SKILL.md" ] || continue
   target="$dest/${src##*/}"
   if [ -e "$target" ] || [ -L "$target" ]; then
@@ -42,7 +61,7 @@ done
 ```
 
 For upgrades, inspect old links with `readlink`. Remove only confirmed obsolete
-links to the former top-level directories, then rerun the loop. Preserve local
+links to the former top-level directories and release-automation/skills/, then rerun the loop. Preserve local
 copies and customizations. Repeat for other configured skill directories and
 restart the harness. Update saved prompts that expect the old `$reflect`
 behavior to use `$reflect-learnings`.
@@ -50,7 +69,7 @@ behavior to use `$reflect-learnings`.
 ## Documentation maintenance
 
 - [`reflect-docs`](bundle-reflect/skills/reflect-docs/SKILL.md) checks an active session, an explicit Git revision range, or a pull request for evidence-backed documentation gaps. It proposes changes read-only and edits only specifically approved proposals through [`technical-writing`](bundle-writing/skills/technical-writing/SKILL.md). It uses [`docsmap`](bundle-reflect/skills/docsmap/SKILL.md) when available, and works through direct repository inspection otherwise.
-- [`docsmap`](bundle-reflect/skills/docsmap/SKILL.md) maps meaningful documentation purposes, audiences, feature coverage, and related code so agents can find destinations and spot overlap. It does not replace the implementation maps in [`codemap`](codemap/SKILL.md).
+- [`docsmap`](bundle-reflect/skills/docsmap/SKILL.md) maps meaningful documentation purposes, audiences, feature coverage, and related code so agents can find destinations and spot overlap. It does not replace the implementation maps in [`codemap`](bundle-engineering/skills/codemap/SKILL.md).
 - [`reflect`](bundle-reflect/skills/reflect/SKILL.md) selects relevant reviews. [`reflect-learnings`](bundle-reflect/skills/reflect-learnings/SKILL.md) focuses on durable agent learnings. [`reflect-public-docs`](bundle-reflect/skills/reflect-public-docs/SKILL.md) maintains product guides and agent usage instructions. Release Please remains responsible for generated changelogs and release outputs.
 
 Example requests:
@@ -64,23 +83,10 @@ Codex and Antigravity discover workspace skills under `.agents/skills/`. Place o
 
 ## Adding a skill
 
-Create a directory in this repository and add its `SKILL.md`. Then link it into
-the harnesses you use:
-
-```sh
-name=my-skill
-mkdir -p "$HOME/projects/my-skills/$name"  # add SKILL.md here
-
-for h in \
-  "$HOME/.claude/skills" \
-  "$HOME/.agents/skills" \
-  "$HOME/.codex/skills" \
-  "$HOME/.config/opencode/skills" \
-  "$HOME/opencode/.opencode/skills"; do
-  mkdir -p "$h"
-  ln -s "$HOME/projects/my-skills/$name" "$h/$name"
-done
-```
+Add `bundle-<domain>/skills/<name>/SKILL.md`, match its frontmatter name
+to the directory and register it in the bundle manifest. For a new bundle
+also update catalog.yaml and the links above. Validate and repeat the install
+step for your configured skill directories.
 
 Harnesses read `SKILL.md` at startup, so restart a running agent to pick up a
 newly added skill.
@@ -96,7 +102,7 @@ npx skills add vercel-labs/agent-skills \
 
 ## Skill assessment
 
-[`skill-analyzer`](skill-analyzer/SKILL.md) inventories and assesses candidate skills before adoption. It supports individual skills, bundles, and upstream comparisons. It treats candidate files as untrusted and prepares proposals without applying them.
+[`skill-analyzer`](bundle-agent-tooling/skills/skill-analyzer/SKILL.md) inventories and assesses candidate skills before adoption. It supports individual skills, bundles, and upstream comparisons. It treats candidate files as untrusted and prepares proposals without applying them.
 
 Example requests:
 
@@ -104,13 +110,13 @@ Example requests:
 - `$skill-analyzer scan ./candidate-repository` (bundle; defaults to `scan`).
 - `$skill-analyzer review upstream changes since the previously reviewed revision for ./candidate-repository` (upstream; defaults to `review`).
 
-The `scan`, `review`, and `propose` modes can be explicitly selected. A scan is initial triage, not a complete security assessment. Configure preferred models and fallbacks in [`models.yaml`](skill-analyzer/config/models.yaml). The skill checks the active runtime's available models where supported, respects explicit overrides, and falls back to an authorized compatible model or sequential work when appropriate. Model availability and runtime confirmation must be reported separately.
+The `scan`, `review`, and `propose` modes can be explicitly selected. A scan is initial triage, not a complete security assessment. Configure preferred models and fallbacks in [`models.yaml`](bundle-agent-tooling/skills/skill-analyzer/config/models.yaml). The skill checks the active runtime's available models where supported, respects explicit overrides, and falls back to an authorized compatible model or sequential work when appropriate. Model availability and runtime confirmation must be reported separately.
 
 For a local static inventory, run:
 
 ```sh
-python3 skill-analyzer/scripts/inventory.py /path/to/candidate
-python3 skill-analyzer/scripts/inventory.py /path/to/candidate --json
+python3 bundle-agent-tooling/skills/skill-analyzer/scripts/inventory.py /path/to/candidate
+python3 bundle-agent-tooling/skills/skill-analyzer/scripts/inventory.py /path/to/candidate --json
 ```
 
-The inventory reports observations without executing candidate content; its limits and exit codes are documented in the [bundle review reference](skill-analyzer/references/bundle-review.md). Analyzer recommendations are distinct from the owner's curation decisions.
+The inventory reports observations without executing candidate content; its limits and exit codes are documented in the [bundle review reference](bundle-agent-tooling/skills/skill-analyzer/references/bundle-review.md). Analyzer recommendations are distinct from the owner's curation decisions.

@@ -1,0 +1,8 @@
+name: bundle-agent-tooling
+version: 1
+entrypoint: null
+skills:
+  - sharpen
+  - skill-analyzer
+dependencies: [bundle-writing]
+optional_dependencies: []

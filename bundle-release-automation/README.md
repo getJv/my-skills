@@ -1,4 +1,14 @@
-# Release automation
+# Release Automation
+
+Use `$release-automation` to coordinate this workflow or invoke a specialist directly.
+
+Manual routing check — `$release-automation configure versioning only` should produce configure-release-please alone, no publishing.
+
+- [`release-automation`](skills/release-automation/SKILL.md)
+- [`configure-release-please`](skills/configure-release-please/SKILL.md)
+- [`configure-goreleaser`](skills/configure-goreleaser/SKILL.md)
+
+## Specialist guidance
 
 Two skills for configuring versioning, changelogs, and Go CLI artifact publishing in GitHub Actions:
 

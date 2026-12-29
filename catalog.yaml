@@ -1,0 +1,10 @@
+version: 1
+bundles:
+  - bundle-agent-tooling
+  - bundle-e2e-tests
+  - bundle-engineering
+  - bundle-github-review
+  - bundle-project-setup
+  - bundle-reflect
+  - bundle-release-automation
+  - bundle-writing

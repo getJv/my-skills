@@ -1,0 +1,12 @@
+name: bundle-engineering
+version: 1
+entrypoint: engineering-review
+skills:
+  - engineering-review
+  - codemap
+  - simplify
+  - security-audit
+  - benchmark-checklist
+  - typescript-best-practices
+dependencies: []
+optional_dependencies: []
