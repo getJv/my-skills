@@ -1,0 +1,286 @@
+version: 2
+skills:
+  skill-hub:
+    use_when: Find skills for a task; compare capabilities and availability
+    avoid_when: Task already has an explicitly selected specialist
+    access: Local read
+    related:
+    - skill-maintainer
+  sharpen:
+    use_when: Refine an existing prompt or requirement
+    avoid_when: Implement or expand the task
+    access: Local read
+  implementation-handoff:
+    use_when: Prepare an executable plan for an agreed issue or specification
+    avoid_when: Implement or publish changes
+    access: Local read
+    optional:
+    - verification-planning
+  work-continuity:
+    use_when: Resume complex work using durable checkpoints
+    avoid_when: Routine short tasks
+    access: Scoped local writes
+  skill-maintainer:
+    use_when: Audit this collection, scripts, manifests and Hub
+    avoid_when: Assess untrusted external skills using their tools
+    access: Local read; reviewed local validation
+    related:
+    - skill-analyzer
+    - agent-instructions
+  skill-analyzer:
+    use_when: Inventory and curate candidate skills or upstream collections
+    avoid_when: Activate or execute untrusted candidates
+    access: Local read; conditional remote read
+    optional:
+    - editorial-review
+  agent-instructions:
+    use_when: Create or maintain AGENTS.md and harness instructions
+    avoid_when: Rewrite unrelated policy or install skills
+    access: Scoped local writes
+  engineering-review:
+    use_when: Review implementation, architecture, security or quality
+    avoid_when: Unrequested rewrite or repository mapping
+    access: Local read; scoped checks
+    delegates:
+    - simplify
+    - security-audit
+    - benchmark-checklist
+    - typescript-best-practices
+    - dependency-inspection
+    - verification-planning
+    related:
+    - codemap
+  codemap:
+    use_when: Explicitly generate or update an implementation map
+    avoid_when: Implicit mapping or read-only review
+    access: Scoped local writes; potentially expensive
+  simplify:
+    use_when: Reduce implementation complexity while preserving behavior
+    avoid_when: Add features or change contracts
+    access: Scoped local writes and checks
+  security-audit:
+    use_when: Defensive review of vulnerabilities and trust boundaries
+    avoid_when: Unauthorized offensive testing or exposing secrets
+    access: Local read; reviewed scan
+  benchmark-checklist:
+    use_when: Validate measurements, performance regression or speedup
+    avoid_when: Unrequested expensive measurements
+    access: Scoped checks
+  typescript-best-practices:
+    use_when: Review or edit TypeScript types and contracts
+    avoid_when: Non-TypeScript work
+    access: Local read; scoped edits
+  dependency-inspection:
+    use_when: Investigate version-specific framework or SDK internals
+    avoid_when: Ordinary API question answered by docs
+    access: Local read; conditional remote read or checkout
+    related:
+    - verification-planning
+    - benchmark-checklist
+  verification-planning:
+    use_when: Design evidence for a substantial change
+    avoid_when: Mechanical edits with routine checks
+    access: Local read; scoped approved diagnostics
+    related:
+    - dependency-inspection
+    - property-based-testing
+    - e2e-tests
+    - benchmark-checklist
+  e2e-tests:
+    use_when: Plan or implement integrated browser journeys and multiplayer tests
+    avoid_when: Pure unit test or live browsing during planning
+    access: Scoped local writes and browser checks
+    delegates:
+    - agent-browser
+    - playwright-best-practices
+    related:
+    - property-based-testing
+    - verification-planning
+  agent-browser:
+    use_when: Interact with an authorized website or explore application behavior
+    avoid_when: Unauthorized browser actions or pure planning
+    access: Conditional browser and network
+  playwright-best-practices:
+    use_when: Write or debug Playwright tests and CI
+    avoid_when: Non-browser tests without Playwright
+    access: Scoped local writes and browser checks
+  property-based-testing:
+    use_when: Test invariants, transformations and input domains
+    avoid_when: Trivial example-only cases
+    access: Scoped local writes and tests
+  phaser-development:
+    use_when: Investigate or implement Phaser scenes, rendering and game state
+    avoid_when: Unrelated engines or unrequested migrations
+    access: Scoped local writes and tests
+    optional:
+    - dependency-inspection
+    - e2e-tests
+    - playwright-best-practices
+    related:
+    - sprite-production
+    - benchmark-checklist
+  sprite-production:
+    use_when: Create or review original 2D sprites and animation assets
+    avoid_when: Unrequested provider, upload or generation
+    access: Scoped assets; conditional image tool
+    related:
+    - fal-visual-media
+    - phaser-development
+  fal-visual-media:
+    use_when: Use explicitly chosen fal.ai for visual generation
+    avoid_when: Generic image request, music, or unapproved paid provider
+    access: Conditional external service, credentials and cost
+  github-review:
+    use_when: Route GitHub pre-merge, issue and post-merge reviews
+    avoid_when: Merge or close from review alone
+    access: Conditional GitHub read
+    delegates:
+    - iss-audit
+    - pr-audit
+    - pr-post-audit
+    related:
+    - github-resolution
+    - release-readiness
+  iss-audit:
+    use_when: Evaluate issue validity, root cause and product fit
+    avoid_when: Implement or close issue without approval
+    access: Conditional GitHub read and scoped checks
+  pr-audit:
+    use_when: Review proposed PR diff before merge
+    avoid_when: Post-merge audit or unapproved merge
+    access: Conditional GitHub read and scoped checks
+  pr-post-audit:
+    use_when: Audit cumulative merged changes and release candidate
+    avoid_when: Review open PR alone
+    access: Conditional GitHub read and scoped checks
+  github-resolution:
+    use_when: Execute approved issue and PR resolutions
+    avoid_when: Unapproved changes, publication or ticket closure
+    access: Authorized local writes and GitHub mutations
+    optional:
+    - pr-post-audit
+    - release-readiness
+    - verification-planning
+  release-readiness:
+    use_when: Check exact release SHA, CI, versions and artifact readiness
+    avoid_when: Configure automation or publish during review
+    access: Conditional GitHub read
+    optional:
+    - pr-post-audit
+    related:
+    - release-automation
+  project-setup:
+    use_when: Bootstrap project tooling and release configuration
+    avoid_when: Unrequested migration or release execution
+    access: Scoped config writes and checks
+    delegates:
+    - configure-pnpm
+    - configure-prettier
+    - configure-husky
+    - release-automation
+  configure-pnpm:
+    use_when: Set up pnpm workspace and package scripts
+    avoid_when: Unrequested package manager migration
+    access: Scoped config writes; conditional package commands
+  configure-prettier:
+    use_when: Set up formatting commands, ignores and quality checks
+    avoid_when: Unrelated formatting rewrite
+    access: Scoped config writes and checks
+  configure-husky:
+    use_when: Configure Git hooks and commit message handling
+    avoid_when: Activate hooks or rewrite metadata outside scope
+    access: Scoped config writes; reviewed hooks
+  release-automation:
+    use_when: Configure versioning and Go artifact workflows
+    avoid_when: Publish a release or trigger workflows
+    access: Scoped config writes and checks
+    delegates:
+    - configure-release-please
+    - configure-goreleaser
+  configure-release-please:
+    use_when: Configure release PRs, changelogs and monorepo versions
+    avoid_when: Manually publish a release
+    access: Scoped config writes and checks
+  configure-goreleaser:
+    use_when: Configure Go CLI binaries, checksums and artifact distribution
+    avoid_when: Enable unverified public publishing
+    access: Scoped config writes and checks
+    related:
+    - configure-release-please
+  reflect:
+    use_when: Review a session, commit range or PR for lasting lessons and docs
+    avoid_when: Unrequested reflection or unapproved edits
+    access: Local read; approved writes
+    delegates:
+    - reflect-learnings
+    - reflect-docs
+    - reflect-public-docs
+    optional:
+    - docsmap
+    - technical-writing
+  reflect-learnings:
+    use_when: Extract durable agent lessons and improvements
+    avoid_when: General docs review without learnings
+    access: Local read; approved writes
+    related:
+    - agent-instructions
+    - skill-maintainer
+  reflect-docs:
+    use_when: Assess internal technical docs against verified changes
+    avoid_when: Generated release notes or public-only guides
+    access: Local read; approved writes
+    optional:
+    - docsmap
+    - technical-writing
+    related:
+    - codemap
+  reflect-public-docs:
+    use_when: Assess and update public product and agent usage guides
+    avoid_when: Internal-only documentation or publishing
+    access: Local read; approved writes
+    optional:
+    - technical-writing
+    - fact-check
+    related:
+    - docsmap
+  docsmap:
+    use_when: Find documentation destinations and overlaps
+    avoid_when: Unrequested implementation map or persistent writes
+    access: Local read; approved writes
+    related:
+    - codemap
+  technical-writing:
+    use_when: Write or review technical documents and descriptions
+    avoid_when: Invent behavior or repeat editorial passes
+    access: Local read; scoped text writes
+    optional:
+    - fact-check
+    delegates:
+    - editorial-review
+  editorial-review:
+    use_when: Coordinate one editorial pass across applicable refiners
+    avoid_when: Repeated stages or factual changes
+    access: Scoped text edits
+    delegates:
+    - unslop
+    - humanizer
+    - getjv-finish
+  unslop:
+    use_when: Remove AI prose patterns and filler
+    avoid_when: Change meaning or technical constraints
+    access: Scoped text edits
+  humanizer:
+    use_when: Naturalize English prose
+    avoid_when: Translate to activate or change factual meaning
+    access: Scoped text edits
+  getjv-finish:
+    use_when: Apply the owner's editorial finish to applicable drafts
+    avoid_when: Change facts or apply outside scope
+    access: Scoped text edits
+  fact-check:
+    use_when: Verify public or technical claims against evidence
+    avoid_when: Pure proofreading or implementation audit
+    access: Local read; conditional remote read
+    related:
+    - technical-writing
+    - editorial-review

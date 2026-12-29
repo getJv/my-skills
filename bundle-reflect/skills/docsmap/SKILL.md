@@ -18,7 +18,7 @@ Start with existing documentation indexes and the relevant document paths. Inspe
 - Meaningful features, workflows, interfaces, or responsibilities it covers.
 - Related code entry points or components, verified in the current repository.
 
-Map features and tasks, not every code file. Note equivalent or overlapping reader coverage and the best existing destination for a proposed change. Treat `codemap` as an optional lead, then verify paths and symbols. Do not make a map a required dependency of documentation impact analysis.
+Map features and tasks, not every code file. Note equivalent or overlapping reader coverage and the best existing destination for a proposed change. Treat existing codemap artifacts as optional leads, then verify paths and symbols. Do not run codemap or migrate its state unless repository mapping is explicitly requested. Do not make a map a required dependency of documentation impact analysis.
 
 ## Maintain
 

@@ -1,16 +1,16 @@
 name: bundle-engineering
-version: 1
+version: 2
 entrypoint: engineering-review
 skills:
-  - engineering-review
-  - implementation-handoff
-  - phaser-development
-  - sprite-production
-  - codemap
-  - simplify
-  - property-based-testing
-  - security-audit
-  - benchmark-checklist
-  - typescript-best-practices
+- engineering-review
+- codemap
+- simplify
+- security-audit
+- benchmark-checklist
+- typescript-best-practices
+- dependency-inspection
+- verification-planning
 dependencies: []
-optional_dependencies: []
+optional_dependencies:
+- bundle-core
+- bundle-testing

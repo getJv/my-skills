@@ -32,6 +32,8 @@ does not substitute for a security or correctness audit. Concept: [Trail of Bits
 
 ## Editorial review
 
+For material factual claims requiring external evidence, use fact-check when
+requested or necessary for the agreed verification scope. Preserve its findings.
 After technical verification, delegate once to `editorial-review` with the
 technical profile. Respect any stages already completed on this draft.
 If unavailable, report the gap and use installed unslop, humanizer (English

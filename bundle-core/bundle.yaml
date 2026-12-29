@@ -1,0 +1,9 @@
+name: bundle-core
+version: 2
+entrypoint: null
+skills:
+- sharpen
+- implementation-handoff
+- work-continuity
+dependencies: []
+optional_dependencies: []

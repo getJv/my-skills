@@ -12,7 +12,10 @@ Do not install missing skills or repeat a completed review.
 Establish the requested decision, affected code and behavior that must stay
 stable. Inspect existing evidence first. Choose only relevant specialists.
 
-- codemap for unfamiliar implementation boundaries. Reuse an accurate map.
+- Reuse an accurate existing codemap or inspect the relevant source directly.
+  Invoke codemap only when the user explicitly requests repository mapping.
+- dependency-inspection for unresolved third-party internals.
+- verification-planning for non-trivial changes and evidence design.
 - typescript-best-practices for TypeScript contracts and data boundaries.
 - benchmark-checklist for performance claims, controls and reproducibility.
 - security-audit for defensive review of trust boundaries and controls.

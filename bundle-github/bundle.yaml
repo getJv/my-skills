@@ -1,0 +1,15 @@
+name: bundle-github
+version: 2
+entrypoint: github-review
+skills:
+- github-review
+- iss-audit
+- pr-audit
+- pr-post-audit
+- github-resolution
+- release-readiness
+dependencies: []
+optional_dependencies:
+- bundle-engineering
+- bundle-testing
+- bundle-project-setup

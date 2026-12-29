@@ -1,10 +1,13 @@
-version: 1
+version: 2
 bundles:
-  - bundle-agent-tooling
-  - bundle-e2e-tests
-  - bundle-engineering
-  - bundle-github-review
-  - bundle-project-setup
-  - bundle-reflect
-  - bundle-release-automation
-  - bundle-writing
+- bundle-agent-tooling
+- bundle-core
+- bundle-engineering
+- bundle-testing
+- bundle-game-development
+- bundle-github
+- bundle-project-setup
+- bundle-reflect
+- bundle-writing
+standalone:
+- skill-hub

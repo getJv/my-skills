@@ -1,10 +1,12 @@
 name: bundle-writing
-version: 1
+version: 2
 entrypoint: technical-writing
 skills:
-  - technical-writing
-  - editorial-review
-  - unslop
-  - humanizer
-  - getjv-finish
+- technical-writing
+- editorial-review
+- unslop
+- humanizer
+- getjv-finish
+- fact-check
 dependencies: []
+optional_dependencies: []

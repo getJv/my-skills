@@ -1,0 +1,5 @@
+version: 2
+bundles:
+- bundle-github
+- bundle-engineering
+- bundle-testing

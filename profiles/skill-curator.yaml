@@ -1,0 +1,5 @@
+version: 2
+bundles:
+- bundle-core
+- bundle-agent-tooling
+- bundle-reflect
