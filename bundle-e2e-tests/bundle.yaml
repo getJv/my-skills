@@ -1,0 +1,9 @@
+name: bundle-e2e-tests
+version: 1
+entrypoint: e2e-tests
+skills:
+  - e2e-tests
+  - agent-browser
+  - playwright-best-practices
+dependencies: []
+optional_dependencies: []

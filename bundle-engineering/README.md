@@ -1,0 +1,12 @@
+# Engineering
+
+Use `$engineering-review` to coordinate this workflow or invoke a specialist directly.
+
+Manual routing check — `$engineering-review review this TypeScript throughput claim` should produce benchmark-checklist and relevant TypeScript checks, no rewrite.
+
+- [`engineering-review`](skills/engineering-review/SKILL.md)
+- [`codemap`](skills/codemap/SKILL.md)
+- [`simplify`](skills/simplify/SKILL.md)
+- [`security-audit`](skills/security-audit/SKILL.md)
+- [`benchmark-checklist`](skills/benchmark-checklist/SKILL.md)
+- [`typescript-best-practices`](skills/typescript-best-practices/SKILL.md)
