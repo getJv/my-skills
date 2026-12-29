@@ -10,3 +10,5 @@ Manual routing check — `$engineering-review review this TypeScript throughput 
 - [`security-audit`](skills/security-audit/SKILL.md)
 - [`benchmark-checklist`](skills/benchmark-checklist/SKILL.md)
 - [`typescript-best-practices`](skills/typescript-best-practices/SKILL.md)
+
+- [`implementation-handoff`](skills/implementation-handoff/SKILL.md) prepares technical handoffs for agreed complex work; it does not create tickets or execute changes.
