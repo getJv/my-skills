@@ -20,6 +20,7 @@ See the [pstack review](review-pstack-2026-12-17.md) for the initial analysis of
 | Keep | `codemap` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/codemap/SKILL.md) |
 | Removed | `deepwork` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/deepwork/SKILL.md) |
 | Removed | `effect` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/effect/SKILL.md) |
+| Keep | `fal-visual-media` | [fal media concepts](https://github.com/fal-ai-community/skills/tree/d002845b98ab6c19757cab9d73f5865407baa940/skills/fal-media) · [review](review-fal-visual-2026-12-29.md) |
 | Quarantine | `fact-check` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/fact-check/SKILL.md) |
 | Keep | `github-resolution` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/github-resolution/SKILL.md) |
 | Keep | `humanizer` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/humanizer/SKILL.md) |
