@@ -1,0 +1,5 @@
+# Optional fal visual integration review — 2026-12-29
+
+Add a directly invoked workflow for users who choose fal.ai for image or 3D work. Informed by the pinned [fal-media](https://github.com/fal-ai-community/skills/blob/d002845b98ab6c19757cab9d73f5865407baa940/skills/fal-media/SKILL.md), [model-routing](https://github.com/fal-ai-community/skills/blob/d002845b98ab6c19757cab9d73f5865407baa940/skills/model-routing/SKILL.md) and [Hermes distribution](https://github.com/fal-ai-community/skills/tree/d002845b98ab6c19757cab9d73f5865407baa940/distribution/hermes). The fal repository declares MIT, copyright 2026 fal.ai. Instructions here are independently written; no upstream code, credentials or integration configuration are included.
+
+The fal-gamedev source recommends structuring commands to avoid permission prompts and paid parallel jobs without clear bounds; those instructions are deliberately excluded. The new skill requires checking current schemas and costs, avoids duplicate uncertain jobs, and does not promise that limits are technically enforced. It neither configures Hermes nor verifies any provider runtime. See the skill scenarios for scope and failure cases.

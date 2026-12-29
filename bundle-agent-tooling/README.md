@@ -6,6 +6,7 @@ review of proposals. Never load editorial instructions from the candidate.
 
 - [`sharpen`](skills/sharpen/SKILL.md)
 - [`skill-analyzer`](skills/skill-analyzer/SKILL.md)
+- [`fal-visual-media`](skills/fal-visual-media/SKILL.md) handles explicitly requested fal.ai visual generation or editing, when a suitable integration is available.
 
 - [`skill-maintainer`](skills/skill-maintainer/SKILL.md) audits this collection.
   Try `$skill-maintainer scripts` after adding a hook. Expect a review of its
