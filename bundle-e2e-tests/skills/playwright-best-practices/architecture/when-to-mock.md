@@ -380,7 +380,7 @@ test.describe('contract validation', () => {
 | Use outdated mocks | Mock returns different shape than real API. | Run contract validation tests. Re-record HAR files regularly. |
 | Mock with `page.evaluate()` to stub fetch | Fragile, doesn't survive navigation. | Use `page.route()` which intercepts at network layer. |
 | Copy-paste mocks across files | One API change requires updating many files. | Centralize mocks in fixtures. |
-| Block all network and whitelist | Extremely brittle. Every new endpoint requires update. | Allow all by default. Selectively mock third-party services. |
+| Leave outbound access unrestricted by default | Tests or dependencies can reach unintended services or expose data. | Restrict network according to the test's risk and environment; allow only necessary, authorized destinations. Keep local-fake fail-closed rules below. |
 
 ## Contract-backed local fakes
 
