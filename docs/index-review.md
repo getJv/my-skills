@@ -38,6 +38,7 @@ See the [pstack review](review-pstack-2026-12-17.md) for the initial analysis of
 | Removed | `release-smoke-test` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/release-smoke-test/SKILL.md) |
 | Keep | `security-audit` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/security-audit/SKILL.md) |
 | Keep | `sharpen` | [Upstream source](https://github.com/backnotprop/pstack/blob/b5041504c48fc9b357237d79e1fb6ebcbfe277ce/skills/sharpen/SKILL.md) |
+| Keep | `sprite-production` | [fal asset concepts](https://github.com/fal-ai-community/skills/tree/d002845b98ab6c19757cab9d73f5865407baa940/skills/game-asset-production) · [review](review-fal-sprite-2026-12-29.md) |
 | Keep | `simplify` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/simplify/SKILL.md) |
 | Keep | `technical-writing` | [Upstream source](https://github.com/backnotprop/pstack/blob/b5041504c48fc9b357237d79e1fb6ebcbfe277ce/skills/technical-writing/SKILL.md) |
 | Rejected | `tdd` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/tdd/SKILL.md) |
