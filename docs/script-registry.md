@@ -16,7 +16,7 @@ No entry requires sudo. These labels do not enforce permissions.
 | [commit-msg](../bundle-project-setup/skills/configure-husky/assets/.husky/commit-msg) | configure-husky | review | Commit message and helper | Commit message via helper | Node.js and Git | none | none |
 | [pre-commit](../bundle-project-setup/skills/configure-husky/assets/.husky/pre-commit) | configure-husky | review | Target project and inherited environment | Project-defined, possibly caches and files | pnpm lint and pnpm format:check plus target scripts | possible | possible |
 | [remove-agent-coauthors.js](../bundle-project-setup/skills/configure-husky/assets/.husky/remove-agent-coauthors.js) | configure-husky | review | Message and Git configuration | Rewrites supplied message file | git interpret-trailers --parse | none | none |
-| [validate-catalog.py](../scripts/validate-catalog.py) | repository | scoped | Repository headers, manifests, profiles, skill metadata and registered script bytes | Generated indexes only with --generate | none | none | none |
+| [validate-catalog.py](../scripts/validate-catalog.py) | repository | scoped | Repository headers, manifests, profiles, skill metadata, provenance, notice paths, README and registered script bytes | Generated catalog files only with --generate | none | none | none |
 | [validate-package.py](../vendor/humanizer/scripts/validate-package.py) | humanizer | local | Humanizer package metadata, prompts and docs | none | none | none | none |
 | [install-skills.py](../scripts/install-skills.py) | repository | scoped | Trusted generated index and destination links | Explicit destination links with --apply | none | none | none |
 | [test-catalog.py](../scripts/test-catalog.py) | repository | scoped | Trusted checkout and test inputs | Disposable temporary trees | Python validator and installer | none | none |
@@ -31,7 +31,7 @@ No entry requires sudo. These labels do not enforce permissions.
 - **commit-msg** — Filter commit trailers via helper. Requires Shell, Node.js, Git. Review trailers manually if unavailable.
 - **pre-commit** — Run target project checks. Requires Shell and pnpm. Inspect package scripts without running them if unavailable.
 - **remove-agent-coauthors.js** — Remove recognized agent coauthor trailers. Requires Node.js and Git. Review trailers manually if unavailable.
-- **validate-catalog.py** — Validate catalog, script access metadata and content hashes. Requires Python 3 and PyYAML. Compare manifests and paths manually if unavailable.
+- **validate-catalog.py** — Validate catalog, provenance, script access metadata and content hashes. Requires Python 3 and PyYAML. Compare manifests and paths manually if unavailable.
 - **validate-package.py** — Check Humanizer packaging and mirrored prompt. Requires Python 3. Compare package versions and mirrors if unavailable.
 
 - **install-skills.py** — Preview or apply catalog profile links. Python 3 standard library.

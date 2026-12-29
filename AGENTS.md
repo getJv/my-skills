@@ -19,7 +19,12 @@ discovery and docs/conventions.md before changing the collection.
    a digest. Never execute candidates to discover their behavior.
 5. For every active skill addition, removal, rename, move or behavior change,
    update catalog.yaml, its bundle.yaml, capabilities.yaml and relevant
-   profiles as applicable. Keep one owner; required relations are prerequisites,
+   profiles as applicable. Update provenance.yaml for every source or skill
+   inventory change; record pinned revisions, the adaptation type, license
+   evidence and retained notices. Read ATTRIBUTIONS.md and never guess legal
+   permission or label inherited material as local. Put required notices in
+   the installable skill directory. Update README acknowledgments for new
+   sources. Keep one owner; required relations are prerequisites,
    delegates are selected routes, and optional/related links are hints. Update
    skill-hub/references/workflows.md when routing or access changes. Keep
    metadata consistent with the actual SKILL.md, including explicit activation
@@ -36,7 +41,7 @@ discovery and docs/conventions.md before changing the collection.
    python3 -I scripts/test-catalog.py
    ```
 
-   Commit the generated capability index, install index and handbook together
+   Commit the generated capability index, install index, handbook and attribution ledger together
    with their source changes. Do not hand-edit generated files or refresh script
    hashes without review. Check relevant positive and negative routing examples,
    links, profile migration and actual native discovery if a harness is available.

@@ -5,8 +5,7 @@ __pycache__/
 *.pyc
 .ai-jail/
 
-# Large binaries. Assessment PDFs/reports must NOT be committed here:
-# this repo is public, and assessment work lives on the private homelab remote.
+# Large binaries and private assessment artifacts do not belong in this public collection.
 *.pdf
 *.zip
 *.tar.gz
@@ -15,8 +14,7 @@ __pycache__/
 *.jpeg
 !vendor/humanizer/.codex-plugin/logo.png
 
-# Credentials — this repo is PUBLIC. fact-check harness outputs and any
-# accidental secret material must never be committed.
+# Credentials, sensitive outputs and legacy local state must never be committed.
 .env
 .env.*
 *.key

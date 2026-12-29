@@ -17,7 +17,7 @@ You help users understand and map repositories by creating hierarchical codemaps
 
 ### Step 1: Check for Existing State
 
-**First, check if `.slim/codemap.json` exists in the repo root.**
+**First, check if `.slim/codemap.json` exists in the repo root.** This state path is retained for compatibility with the codemap script; no particular agent harness or configuration is required.
 
 If it does not exist, check for legacy state at `.slim/cartography.json`.
 
@@ -50,7 +50,7 @@ This creates:
 - `.slim/codemap.json` - File and folder hashes for change detection
 - Empty `codemap.md` files in all relevant subdirectories
 
-4. **Delegate codemap writing to Fixer agents** - Spawn one fixer per folder to read code and create or update its specific `codemap.md` file.
+4. **Write folder codemaps** - Read the relevant code and create or update each folder map. Delegate independent folders only if supported and authorized; otherwise work sequentially.
 
 ### Step 3: Detect Changes (If state already exists)
 
@@ -67,7 +67,7 @@ node /path/to/installed/codemap/scripts/codemap.mjs changes \
    - Modified files
    - Affected folders
 
-3. **Only update affected codemaps** - Spawn one fixer per affected folder to update its `codemap.md`.
+3. **Only update affected codemaps** - Update each affected folder map, delegating only when supported and authorized.
 4. **Run update** to save new state:
 
 ```bash
@@ -77,7 +77,7 @@ node /path/to/installed/codemap/scripts/codemap.mjs update \
 
 ### Step 4: Finalize Repository Atlas (Root Codemap)
 
-Once all specific directories are mapped, the Orchestrator must create or update the root `codemap.md`. This file serves as the **Master Entry Point** for any agent or human entering the repository.
+Once all specific directories are mapped, the coordinating agent must create or update the root `codemap.md`. This file serves as the **Master Entry Point** for any agent or human entering the repository.
 
 1.  **Map Root Assets**: Document the root-level files (e.g., `package.json`, `index.ts`, `plugin.json`) and the project's overall purpose.
 2.  **Aggregate Sub-Maps**: Create a "Repository Directory Map" section. For every folder that has a `codemap.md`, extract its **Responsibility** summary and include it in a table or list in the root map.
@@ -85,7 +85,7 @@ Once all specific directories are mapped, the Orchestrator must create or update
 
 ### Step 5: Register Codemap in AGENTS.md
 
-**OpenCode auto-loads `AGENTS.md` into agent context on every session.** To ensure agents automatically discover and use the codemap, update (or create) `AGENTS.md` at the repo root:
+For agents that discover repository instructions through `AGENTS.md`, register the map there. Respect the target project’s instruction conventions and do not assume every harness loads this file automatically.
 
 1. If `AGENTS.md` already exists and already contains a `## Repository Map` section, **skip this step** — the reference is already set up.
 2. If `AGENTS.md` exists but has no `## Repository Map` section, **append** the section below.
@@ -108,56 +108,50 @@ This is idempotent — repeated codemap runs will detect the existing section an
 
 ## Codemap Content
 
-Fixers are responsible for writing `codemap.md` files during this workflow. Use precise technical terminology to document the implementation:
+Agents are responsible for writing `codemap.md` files during this workflow. Use precise technical terminology to document the implementation:
 
 - **Responsibility** - Define the specific role of this directory using standard software engineering terms (e.g., "Service Layer", "Data Access Object", "Middleware").
 - **Design Patterns** - Identify and name specific patterns used (e.g., "Observer", "Singleton", "Factory", "Strategy"). Detail the abstractions and interfaces.
 - **Data & Control Flow** - Explicitly trace how data enters and leaves the module. Mention specific function call sequences and state transitions.
 - **Integration Points** - List dependencies and consumer modules. Use technical names for hooks, events, or API endpoints.
 
-Example codemap:
+Example codemap for a hypothetical TypeScript service:
 
 ```markdown
-# src/agents/
+# src/config/
 
 ## Responsibility
-Defines agent personalities and manages their configuration lifecycle.
+Loads and validates service configuration.
 
 ## Design
-Each agent is a prompt + permission set. Config system uses:
-- Default prompts (orchestrator.ts, explorer.ts, etc.)
-- User overrides from ~/.config/opencode/oh-my-opencode-slim.json
-- Permission wildcards for skill/MCP access control
+Defaults, environment overrides and schema validation are kept separate.
 
 ## Flow
-1. Plugin loads → calls getAgentConfigs()
-2. Reads user config preset
-3. Merges defaults with overrides
-4. Applies permission rules (wildcard expansion)
-5. Returns agent configs to OpenCode
+1. Startup loads defaults.
+2. Configuration loader applies environment overrides.
+3. Schema validation returns typed settings or reports an invalid input.
 
 ## Integration
-- Consumed by: Main plugin (src/index.ts)
-- Depends on: Config loader, skills registry
+- Consumed by: Service entrypoint (src/index.ts)
+- Depends on: Configuration schema and environment reader
 ```
 
-Example **Root Codemap (Atlas)**:
+Example root map for the same hypothetical service:
 
 ```markdown
-# Repository Atlas: oh-my-opencode-slim
+# Repository Atlas: example-service
 
 ## Project Responsibility
-A high-performance, low-latency agent orchestration plugin for OpenCode, focusing on specialized sub-agent delegation and multiplexer-assisted child sessions.
+Provides an HTTP API backed by a persistence layer.
 
 ## System Entry Points
-- `src/index.ts`: Plugin initialization and OpenCode integration.
+- `src/index.ts`: Service initialization.
 - `package.json`: Dependency manifest and build scripts.
-- `oh-my-opencode-slim.json`: User configuration schema.
 
-## Directory Map (Aggregated)
+## Directory Map
 | Directory | Responsibility Summary | Detailed Map |
 |-----------|------------------------|--------------|
-| `src/agents/` | Defines agent personalities (Orchestrator, Explorer) and manages model routing. | [View Map](src/agents/codemap.md) |
-| `src/features/` | Core logic for tmux integration and session state. | [View Map](src/features/codemap.md) |
-| `src/config/` | Implements the configuration loading pipeline and environment variable injection. | [View Map](src/config/codemap.md) |
+| `src/config/` | Loads and validates configuration. | [View Map](src/config/codemap.md) |
+| `src/routes/` | Handles HTTP endpoints. | [View Map](src/routes/codemap.md) |
+| `src/storage/` | Implements persistence interfaces. | [View Map](src/storage/codemap.md) |
 ```

@@ -45,6 +45,30 @@ class CatalogTests(unittest.TestCase):
             caps.write_text(yaml.safe_dump(data))
             self.assertIn("Activation cycle", run("validate-catalog.py", root=root).stderr)
 
+    def test_provenance_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", "node_modules"))
+            ledger = root / "provenance.yaml"
+            original = ledger.read_text()
+            data = yaml.safe_load(original)
+            data["skills"].pop("skill-hub")
+            ledger.write_text(yaml.safe_dump(data))
+            self.assertIn("Provenance must cover", run("validate-catalog.py", root=root).stderr)
+            data = yaml.safe_load(original)
+            data["skills"]["humanizer"]["sources"] = ["unknown-source"]
+            ledger.write_text(yaml.safe_dump(data))
+            self.assertIn("Unknown provenance source", run("validate-catalog.py", root=root).stderr)
+            data = yaml.safe_load(original)
+            data["skills"]["humanizer"]["notices"].append("missing-license")
+            ledger.write_text(yaml.safe_dump(data))
+            self.assertIn("Missing or unsafe notice", run("validate-catalog.py", root=root).stderr)
+            ledger.write_text(original)
+            (root / "ATTRIBUTIONS.md").write_text("stale\n")
+            self.assertIn("Stale generated index", run("validate-catalog.py", root=root).stderr)
+            self.assertEqual(run("validate-catalog.py", "--generate", root=root).returncode, 0)
+            self.assertEqual(run("validate-catalog.py", root=root).returncode, 0)
+
     def test_profile_resolution(self):
         data = json.loads((ROOT / "skill-hub/references/install-index.json").read_text())
         self.assertEqual(data["profiles"]["hub-only"], ["skill-hub"])
