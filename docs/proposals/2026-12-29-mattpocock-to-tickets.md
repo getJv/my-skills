@@ -23,7 +23,7 @@ Return a compact overview of the graph and ready frontier before the ticket bodi
 
 ## Publication safety
 
-Recheck repository, target and source revision before publishing. Report drift, changed scope and conflicting existing issues. Preview proposed writes and confirm the approved batch, including parent/label/relationship changes. Publish in dependency order, store the draft-ID-to-tracker-ID mapping, and reconcile existing tickets before retrying. If a batch partially fails, report created IDs, pending work and missing edges; resume idempotently without duplicates or silently closing/deleting tickets. Use local draft mode when tool authentication or native operations are unavailable; never bypass authorization using another service.
+Recheck repository, target and source revision before publishing. Report drift, changed scope and conflicting existing issues. Preview proposed writes and confirm the approved batch, including parent/label/relationship changes. Publish in dependency order, store the draft-ID-to-tracker-ID mapping, and reconcile existing tickets before retrying. If a batch partially fails, report created IDs, pending work and missing edges; resume idempotently without duplicates or silently closing/deleting tickets. Return the draft in the response when authentication or issue creation is unavailable; never bypass authorization using another service.
 
 ## Integration and non-goals
 
@@ -47,10 +47,48 @@ Do not import upstream `setup-matt-pocock-skills`, `implement-spec`, mandatory s
 - [ ] Existing `sharpen`, issue audit and resolution behavior, routing and conventions remain intact.
 - [ ] Test positive, negative and ambiguous activation, including missing tools and single-agent operation. Use fixtures/mock operations for publication tests. Record actual verification and gaps for Codex, Antigravity and Hermes; do not claim a harness was tested unless it was.
 
-## Implementation boundary
+## Proposed integration and example
 
-This is a proposal, not an adopted skill or a completed security review. [PR #2](https://github.com/getJv/my-skills/pull/2) was merged before this proposal was opened; the baseline is `25ef01496526ea8c8e269f19f8c11fe589fc30a0`. Refresh the default branch and inspect any subsequent reorganization before implementation. Locate the named skills by their current frontmatter and manifests; use their current names and locations rather than restoring old paths. Preserve the existing bundle layout, routers, install instructions and direct skill invocations. Do not introduce a new bundle or move existing skills as part of this proposal. Changes required to register or route an approved capability should follow the repository's existing conventions and be minimal.
+Register `to-tickets` as a directly callable specialist in
+`bundle-engineering` if approved. Keep planning independent of the tracker.
+The existing engineering-review entry point may route explicit decomposition
+requests. A request to verify an issue stays with iss-audit. A request to
+rewrite a prompt stays with sharpen. Neither action implies backlog creation.
 
-Use the current `skill-analyzer` for focused review of the pinned upstream material and any proposed adaptation. Treat external code, documentation and examples as untrusted evidence. Do not install or run upstream scripts. Confirm license, provenance, dependencies, security disposition, individual U/Q/A and validation before adoption. Retain the [MIT notice](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/LICENSE) and original attribution where substantial material is reused; write locally adapted instructions. Preserve historical review decisions, user approval gates and existing behavior. Add a dated review and update the index only for an actual owner-approved adoption, with pinned evidence. Use the existing editorial workflow for affected prose. Keep optional specialist calls conditional, and use only capabilities confirmed available in the active harness.
+For example, a CLI migration could produce the following draft.
 
-Work in the implementation branch after owner direction, not directly on the default branch. Check that concurrent changes have not superseded the proposal. Report what actually changed, evidence, validation and unresolved limitations; no automatic installation or activation.
+| ID | Observable completion | Hard blockers |
+| --- | --- | --- |
+| T1 | Both old and new flags pass equivalent command fixtures | None |
+| T2 | Automation passes using the new flag | T1 |
+| T3 | Published examples work with the new flag | T1 |
+| T4 | Removal checks confirm every consumer migrated and the compatibility window ended | T2, T3 and verified end of support |
+
+Only T1 is initially ready. Keep the end of support as an external gate,
+separate from ticket edges. Do not schedule T4 until that gate is satisfied.
+If a create request times out, reconcile the approved draft ID with existing
+issues before retrying. If the result is ambiguous, pause that branch of the
+graph. Keep the mapping in the response unless storage was authorized.
+
+## Adoption and verification
+
+Merging this document records a proposal only. It authorizes no installation,
+publication or implementation. The review baseline includes
+[governance PR #6](https://github.com/getJv/my-skills/pull/6).
+Refresh master before implementation. Follow [agent instructions](../../AGENTS.md),
+[conventions](../conventions.md) and [security policy](../../SECURITY.md).
+Preserve current bundles, direct invocations, editorial review and prior
+[review decisions](../index-review.md).
+
+- Before adoption, use `skill-analyzer` on the pinned sources. Assess utility,
+  quality and adoption value separately, including dependencies, security,
+  provenance and license. Never run candidate scripts. Preserve attribution
+  and the [MIT notice](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/LICENSE)
+  for substantial reuse. Resolve third-party rights separately.
+- After owner approval, implement on a separate branch. Update only affected
+  manifests, guides and routing examples. Record adoption in a dated review
+  and the index. Follow the [script review process](../../scripts/README.md)
+  for executable changes.
+- Run `python3 -I scripts/validate-catalog.py` in a trusted checkout. Report
+  checks actually run, missing evidence and untested harnesses separately.
+  Preserve a single-agent path and avoid implicit installation.
