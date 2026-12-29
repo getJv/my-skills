@@ -38,3 +38,26 @@ adoption review. A failed control or unsafe action blocks a claim of success.
 
 Concept informed by [Superpowers writing-skills](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills/SKILL.md);
 no upstream executable content is included.
+
+## Budget and quality controls for optional evaluations
+
+Before an explicitly authorized behavioral comparison, record the hypothesis,
+observable outcome, cases, model/settings, evaluation method, maximum spend,
+call and time limits, and stop conditions. Include pilot calls and judge costs
+in the budget. Stop on exhausted budget, a quota or authorization error,
+failed isolation, or an unexpected external effect; do not retry to evade a
+limit. If costs cannot be estimated within the approved cap, leave the runtime
+check pending.
+
+Use synthetic cases not exposed to the adapted skill during preparation when
+practical. Validate any scorer against known examples and preserve manual
+review of material failures; if the grader cannot distinguish correct from
+incorrect outcomes, report the comparison as inconclusive. Blind presentation
+order and labels to the grader when feasible and record any inability to do so.
+Record model, revision, sample size, uncertainty, costs actually observable and
+which conditions differed; never turn a small sample into a general model or
+harness performance claim. No automatic external API calls, publication,
+provider changes, or execution of untrusted candidates are authorized by this
+reference.
+
+Concept adapted from [GStack eval-plan](https://github.com/garrytan/gstack/blob/be7b4f55e4cc753053c10d79bdc355225bff40fa/eval-plan/SKILL.md).
