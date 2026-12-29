@@ -188,6 +188,18 @@ where it states one; where it does not, this is a safe default.
   explicit step — do not bundle it in unless the user asked for it. When the
   user does ask, execute it with the `release` skill.
 
+## Evaluate authorized review feedback
+
+Before applying feedback, inspect the current code, affected call sites,
+contracts and tests. Distinguish a demonstrable defect from a preference or
+unverified claim. If a change would affect scope or compatibility and the
+intent is unclear, surface the tradeoff. Verify each material adjustment with
+proportionate checks and preserve previously settled audit decisions unless new
+evidence warrants revisiting them. Do not reply to review threads or perform
+other remote actions without the authorization required by the task.
+
+Concept: [receiving-code-review](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md).
+
 ## Attribution
 
 - Contributor commits stay contributor-authored. Maintainer adjustments are
