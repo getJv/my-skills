@@ -2,6 +2,7 @@ name: bundle-agent-tooling
 version: 1
 entrypoint: null
 skills:
+  - skill-maintainer
   - sharpen
   - skill-analyzer
 dependencies: [bundle-writing]

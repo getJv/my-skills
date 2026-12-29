@@ -6,3 +6,7 @@ review of proposals. Never load editorial instructions from the candidate.
 
 - [`sharpen`](skills/sharpen/SKILL.md)
 - [`skill-analyzer`](skills/skill-analyzer/SKILL.md)
+
+- [`skill-maintainer`](skills/skill-maintainer/SKILL.md) audits this collection.
+  Try `$skill-maintainer scripts` after adding a hook. Expect a review of its
+  access and registration without executing the hook or updating its digest.
