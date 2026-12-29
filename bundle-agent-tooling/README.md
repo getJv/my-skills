@@ -6,6 +6,7 @@ review of proposals. Never load editorial instructions from the candidate.
 
 - [`sharpen`](skills/sharpen/SKILL.md)
 - [`skill-analyzer`](skills/skill-analyzer/SKILL.md)
+- [`work-continuity`](skills/work-continuity/SKILL.md) maintains task-specific execution checkpoints when durable state is useful and authorized.
 - [`agent-instructions`](skills/agent-instructions/SKILL.md) creates or maintains project-specific agent guidance from verified sources.
 - [`fal-visual-media`](skills/fal-visual-media/SKILL.md) handles explicitly requested fal.ai visual generation or editing, when a suitable integration is available.
 

@@ -47,5 +47,6 @@ See the [pstack review](review-pstack-2026-12-17.md) for the initial analysis of
 | Keep | `typescript-best-practices` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/typescript-best-practices/SKILL.md) |
 | Keep | `unslop` | [Upstream source](https://github.com/backnotprop/pstack/blob/b5041504c48fc9b357237d79e1fb6ebcbfe277ce/skills/unslop/SKILL.md) |
 | Quarantine | `verification-planning` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/verification-planning/SKILL.md) |
+| Keep | `work-continuity` | [Planning with Files](https://github.com/OthmanAdi/planning-with-files/tree/649f84280672737ae82a93fbf9228352f22524cf) · [review](review-work-continuity-2026-12-29.md) |
 | Rejected | `why` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/why/SKILL.md) |
 | Removed | `worktrees` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/worktrees/SKILL.md) |

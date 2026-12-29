@@ -6,6 +6,7 @@ skills:
   - sharpen
   - skill-analyzer
   - agent-instructions
+  - work-continuity
   - fal-visual-media
 dependencies: [bundle-writing]
 optional_dependencies: []
