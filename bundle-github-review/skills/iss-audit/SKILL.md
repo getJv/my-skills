@@ -147,6 +147,20 @@ Classify:
 - `Not reproduced`: a responsible attempt did not fail.
 - `Insufficient information`: name the exact missing fact.
 
+## Trace difficult failures
+
+When the fault crosses boundaries, trace the first invalid value backwards from
+the symptom. Compare sanitized input/output shape, configuration presence and
+ownership at relevant boundaries; do not dump secrets or full environment.
+Form falsifiable hypotheses and record observations that rule them out. After
+repeated failed hypotheses revisit assumptions instead of declaring a cause.
+For timing failures, use a bounded wait for an observable condition; on timeout
+record the last observation and attempt count. Respect the safe reproduction
+limits above. A methodology-only performance review remains with
+benchmark-checklist.
+
+Concept: [systematic-debugging](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md).
+
 ## Phase 4: Decide Whether and How to Resolve
 
 Rate:
