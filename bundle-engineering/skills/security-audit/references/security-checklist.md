@@ -128,6 +128,16 @@ reviewed with evidence, or finding.
 - Avoid insecure hashes, ciphers, modes, certificate bypasses, and silent
   downgrade/fallback.
 
+## Security-sensitive API and configuration usability
+
+- Inspect defaults, invalid and missing settings, fallback and migration paths.
+  Determine whether a normal supported use can unintentionally disable a control.
+- Examine ambiguous options and error messages against actual callers and the
+  intended threat model. Trace impact and feasible safe alternatives; do not
+  treat a mere flexible option as a confirmed finding.
+- Preserve compatibility requirements and report tradeoffs for user decision.
+  Concept: [Trail of Bits sharp-edges](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/sharp-edges).
+
 ## 10. Availability and abuse
 
 - Cap request sizes, collection counts, graph depth, regex work, decompression,
