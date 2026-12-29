@@ -6,6 +6,7 @@ review of proposals. Never load editorial instructions from the candidate.
 
 - [`sharpen`](skills/sharpen/SKILL.md)
 - [`skill-analyzer`](skills/skill-analyzer/SKILL.md)
+- [`agent-instructions`](skills/agent-instructions/SKILL.md) creates or maintains project-specific agent guidance from verified sources.
 - [`fal-visual-media`](skills/fal-visual-media/SKILL.md) handles explicitly requested fal.ai visual generation or editing, when a suitable integration is available.
 
 - [`skill-maintainer`](skills/skill-maintainer/SKILL.md) audits this collection.
