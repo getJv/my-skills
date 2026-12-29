@@ -16,10 +16,10 @@ No entry requires sudo. These labels do not enforce permissions.
 | [commit-msg](../bundle-project-setup/skills/configure-husky/assets/.husky/commit-msg) | configure-husky | review | Commit message and helper | Commit message via helper | Node.js and Git | none | none |
 | [pre-commit](../bundle-project-setup/skills/configure-husky/assets/.husky/pre-commit) | configure-husky | review | Target project and inherited environment | Project-defined, possibly caches and files | pnpm lint and pnpm format:check plus target scripts | possible | possible |
 | [remove-agent-coauthors.js](../bundle-project-setup/skills/configure-husky/assets/.husky/remove-agent-coauthors.js) | configure-husky | review | Message and Git configuration | Rewrites supplied message file | git interpret-trailers --parse | none | none |
-| [validate-catalog.py](../scripts/validate-catalog.py) | repository | local | Repository headers, manifests, skill metadata and registered script bytes | none | none | none | none |
-| [validate-package.py](../bundle-writing/skills/humanizer/scripts/validate-package.py) | humanizer | local | Humanizer package metadata, prompts and docs | none | none | none | none |
-| [dispatch_checker.py](../quarantine/fact-check/scripts/dispatch_checker.py) | fact-check | blocked | Prompts, environment, secrets file and harness config | Logs, prompts, results and possible temporary ZCode config changes | External agent CLI | possible | possible |
-| [fanout.py](../quarantine/fact-check/scripts/fanout.py) | fact-check | blocked | Claims, template and dispatcher inputs | Job outputs, summary and cost report | Dispatcher and external harnesses | possible | possible |
+| [validate-catalog.py](../scripts/validate-catalog.py) | repository | scoped | Repository headers, manifests, profiles, skill metadata and registered script bytes | Generated indexes only with --generate | none | none | none |
+| [validate-package.py](../vendor/humanizer/scripts/validate-package.py) | humanizer | local | Humanizer package metadata, prompts and docs | none | none | none | none |
+| [install-skills.py](../scripts/install-skills.py) | repository | scoped | Trusted generated index and destination links | Explicit destination links with --apply | none | none | none |
+| [test-catalog.py](../scripts/test-catalog.py) | repository | scoped | Trusted checkout and test inputs | Disposable temporary trees | Python validator and installer | none | none |
 
 ## When to use each tool
 
@@ -33,8 +33,9 @@ No entry requires sudo. These labels do not enforce permissions.
 - **remove-agent-coauthors.js** — Remove recognized agent coauthor trailers. Requires Node.js and Git. Review trailers manually if unavailable.
 - **validate-catalog.py** — Validate catalog, script access metadata and content hashes. Requires Python 3 and PyYAML. Compare manifests and paths manually if unavailable.
 - **validate-package.py** — Check Humanizer packaging and mirrored prompt. Requires Python 3. Compare package versions and mirrors if unavailable.
-- **dispatch_checker.py** — Dispatch external checker jobs. Requires Python 3 and external harness CLI. Static review only if unavailable.
-- **fanout.py** — Coordinate parallel checker jobs. Requires Python 3 and dispatch_checker. Static review only if unavailable.
+
+- **install-skills.py** — Preview or apply catalog profile links. Python 3 standard library.
+- **test-catalog.py** — Validate generation and migration using disposable fixtures. Python 3 and PyYAML.
 
 ## Examples from the repository root
 
@@ -42,9 +43,11 @@ Use a trusted checkout and authorized input only. These examples show separate
 tasks. Review writes before running scoped tools.
 
 ```sh
+python3 -I scripts/validate-catalog.py --generate
 python3 -I scripts/validate-catalog.py
+python3 -I scripts/test-catalog.py
 python3 -I bundle-agent-tooling/skills/skill-analyzer/scripts/inventory.py ./candidate --json
-python3 -I bundle-writing/skills/humanizer/scripts/validate-package.py
+python3 -I vendor/humanizer/scripts/validate-package.py
 python3 -I -m unittest discover -s bundle-agent-tooling/skills/skill-analyzer/tests
 bun test ./bundle-engineering/skills/codemap/scripts/codemap.test.ts
 node bundle-engineering/skills/codemap/scripts/codemap.mjs changes --root ./project

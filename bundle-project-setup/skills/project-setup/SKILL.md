@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: Coordinate pnpm workspaces, Prettier formatting and Husky hooks for project bootstrap or configuration review.
+description: Coordinate project bootstrap and configuration review for pnpm, Prettier, Husky, Release Please and GoReleaser.
 ---
 
 # Project Setup
@@ -19,6 +19,9 @@ For approved setup select only requested steps in this order.
 2. configure-prettier for check and fix commands and generated-file exclusions.
 3. configure-husky after verifying the scripts its hooks invoke. Preserve
    existing hooks and confirm scope before changing commit metadata.
+4. release-automation for requested release configuration only. Inspect the
+   project’s version and artifact workflow before selecting specialists. Never
+   trigger workflows, tag or publish during setup.
 
 Do not rewrite unrelated lockfiles. If a prerequisite is missing, report
 it before expanding scope. Verify changed scripts from the intended working

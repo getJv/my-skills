@@ -26,11 +26,11 @@ Blast radius examines indirect effects of a change and tests important safety as
 
 ### TypeScript best practices — kept
 
-The owner selected this skill for TypeScript work. It covers type modeling, validation at boundaries, exhaustiveness, and testing. Its examples and two referenced principles are included locally, with links adjusted for standalone use. The skill also instructs agents to consider project conventions and apply techniques proportionately. Some upstream guidance remains opinionated and should be assessed against each project. See [typescript-best-practices](../typescript-best-practices/SKILL.md) and its license.
+The owner selected this skill for TypeScript work. It covers type modeling, validation at boundaries, exhaustiveness, and testing. Its examples and two referenced principles are included locally, with links adjusted for standalone use. The skill also instructs agents to consider project conventions and apply techniques proportionately. Some upstream guidance remains opinionated and should be assessed against each project. See [typescript-best-practices](../bundle-engineering/skills/typescript-best-practices/SKILL.md) and its license.
 
 ### Benchmark checklist — kept
 
-The owner selected this skill to assess performance measurements and requested both Perf issue and Hillclimb playbooks inside it. The playbooks were adapted to work without poteto-mode or its specific agents. The checklist's repetition and uncertainty guidance was adjusted to fit the experiment and platform. See [benchmark-checklist](../benchmark-checklist/SKILL.md), its [playbooks](../benchmark-checklist/playbooks/), and its license.
+The owner selected this skill to assess performance measurements and requested both Perf issue and Hillclimb playbooks inside it. The playbooks were adapted to work without poteto-mode or its specific agents. The checklist's repetition and uncertainty guidance was adjusted to fit the experiment and platform. See [benchmark-checklist](../bundle-engineering/skills/benchmark-checklist/SKILL.md), its [playbooks](../bundle-engineering/skills/benchmark-checklist/playbooks/), and its license.
 
 ### Why — rejected
 

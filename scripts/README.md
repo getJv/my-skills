@@ -3,10 +3,13 @@
 Run from a trusted repository root with Python 3 and PyYAML available to
 the isolated interpreter. No network, Git client or shell subprocess is
 required by the validator. It reads local files and prints counts or a
-diagnostic with nonzero exit status.
+diagnostic with nonzero exit status. With --generate it writes only the three
+generated indexes. Validate again after generation.
 
 ```sh
+python3 -I scripts/validate-catalog.py --generate
 python3 -I scripts/validate-catalog.py
+python3 -I scripts/test-catalog.py
 ```
 
 If PyYAML is missing, use an approved environment or compare manifests
@@ -35,3 +38,6 @@ Git file modes. Symlinks and special files in scanned paths fail validation.
 Embedded commands, workflow templates and unfamiliar file types still need
 manual review. Keep local environments and generated artifacts outside the
 checkout when they interfere with discovery.
+
+For installation, use the standard-library installer in preview mode and apply
+only to an explicit destination. See [installation](../docs/installation.md).

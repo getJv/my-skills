@@ -1,12 +1,11 @@
 name: bundle-agent-tooling
-version: 1
+version: 2
 entrypoint: null
 skills:
-  - skill-maintainer
-  - sharpen
-  - skill-analyzer
-  - agent-instructions
-  - work-continuity
-  - fal-visual-media
-dependencies: [bundle-writing]
-optional_dependencies: []
+- skill-maintainer
+- skill-analyzer
+- agent-instructions
+dependencies:
+- bundle-writing
+optional_dependencies:
+- bundle-core

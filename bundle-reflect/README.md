@@ -20,3 +20,11 @@ until specific proposals have been approved.
 | `$reflect PR #123` with no PR access | Report missing evidence, no session substitution |
 | `$reflect public --apply` without approved items | Proposals only |
 | `$reflect all --apply` with one approved section | Only that section changes, each applicable editorial stage runs once |
+
+- [`reflect-learnings`](skills/reflect-learnings/SKILL.md)
+
+- [`reflect-docs`](skills/reflect-docs/SKILL.md)
+
+- [`reflect-public-docs`](skills/reflect-public-docs/SKILL.md)
+
+- [`docsmap`](skills/docsmap/SKILL.md)

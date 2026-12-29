@@ -1,9 +1,0 @@
-name: bundle-release-automation
-version: 1
-entrypoint: release-automation
-skills:
-  - release-automation
-  - configure-release-please
-  - configure-goreleaser
-dependencies: []
-optional_dependencies: []

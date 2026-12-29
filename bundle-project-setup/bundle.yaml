@@ -1,10 +1,13 @@
 name: bundle-project-setup
-version: 1
+version: 2
 entrypoint: project-setup
 skills:
-  - project-setup
-  - configure-pnpm
-  - configure-prettier
-  - configure-husky
+- project-setup
+- configure-pnpm
+- configure-prettier
+- configure-husky
+- release-automation
+- configure-release-please
+- configure-goreleaser
 dependencies: []
 optional_dependencies: []

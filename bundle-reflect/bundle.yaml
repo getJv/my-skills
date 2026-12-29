@@ -1,10 +1,14 @@
 name: bundle-reflect
-version: 1
+version: 2
 entrypoint: reflect
 skills:
-  - reflect
-  - reflect-learnings
-  - reflect-docs
-  - reflect-public-docs
-  - docsmap
-dependencies: [bundle-writing]
+- reflect
+- reflect-learnings
+- reflect-docs
+- reflect-public-docs
+- docsmap
+dependencies:
+- bundle-writing
+optional_dependencies:
+- bundle-engineering
+- bundle-agent-tooling

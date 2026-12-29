@@ -12,5 +12,5 @@ inaccurate event examples. Check exact installed source before use.
 
 Keep existing engine and test ownership, preserve JavaScript/TypeScript and UI
 choices, and add no executable, dependency, hook or automatic installation.
-The included upstream [MIT notice](../bundle-engineering/skills/phaser-development/LICENSE.md)
+The included upstream [MIT notice](../bundle-game-development/skills/phaser-development/LICENSE.md)
 records attribution. The integration does not assert live runtime compatibility.

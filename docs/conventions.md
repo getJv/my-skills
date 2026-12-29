@@ -8,7 +8,8 @@
 - Document inputs, outputs, evidence, fallbacks and permission boundaries.
   Give a positive routing example and a case that must stay out of scope.
 - Update the direct skills list and relevant dependencies. New bundles also
-  need catalog.yaml and README links. Check saved prompts and symlinks on moves.
+  need catalog.yaml and README links. Update capabilities.yaml and applicable
+  profiles, then regenerate the Hub and handbook as specified in AGENTS.md. Check saved prompts and symlinks on moves.
 - For imports check the [review index](index-review.md), pin the source
   revision and preserve license and local adaptations. Record decisions in
   the index and material changes in a dated review. Owner decisions govern

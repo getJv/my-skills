@@ -1,23 +1,42 @@
 # Collection architecture
 
-The root catalog lists bundles. Each bundle.yaml names direct children of
-skills/, one optional entrypoint (null for direct selection), dependencies
-and optional_dependencies. Both dependency types are checked for missing
-targets and cycles. They document composition for maintainers. Harnesses
-discover individual SKILL.md files through their configured paths.
+Catalog v2 lists bundles and standalone skills. Each bundle manifest names
+direct children of skills/, one optional entrypoint (null means direct
+selection), required bundle dependencies and optional dependencies. Required
+dependencies are included in profiles and checked for cycles. Optional links
+can be reciprocal and never cause automatic installation.
 
-A router chooses specialists based on evidence, preserves the user's scope
-and combines results. A specialist remains directly usable. Shared capabilities
-have one owner. For example, Reflect selects project or public documentation,
-technical-writing drafts it and editorial-review coordinates applicable stages
-once per draft. No router grants permissions to another skill.
+Each skill has one owner. SKILL.md frontmatter supplies its canonical name
+and description. capabilities.yaml supplies concise use/avoid guidance,
+access notes and skill-level relations. Required relations are profile
+prerequisites. Delegates are coordinator routes selected only as needed.
+Optional relations are useful when available; related relations are discovery
+hints. Required and delegation cycles are invalid. No relation grants
+authorization or implies that every specialist should run.
 
-Agent Tooling separates assessment of external candidates (skill-analyzer)
-from internal maintenance (skill-maintainer). The catalog validator checks
-structure and script records independently of the model. The registry includes
-quarantined code for visibility only. It never makes quarantine discoverable
-through the catalog. Install direct children only, excluding nested vendor
-mirrors such as the Humanizer CLI copy.
+The standalone skill-hub reads its generated compact capability index and
+the curated workflow examples. Native discovery remains the first choice
+when the runtime supports it. A Hub-only deployment needs a trusted accessible
+checkout to read specialists, and cannot assume native activation works.
+Profiles select bundles and individual skills, resolve required dependencies
+and allow exclusions that do not break prerequisites. Every profile includes
+the Hub. Install only direct directories in the generated index; the
+Humanizer package is preserved intact under vendor/humanizer; only its verified
+portable prompt and companion metadata are exposed in the writing bundle. The
+validator rejects drift between the portable copy and vendor package.
 
-See [conventions](conventions.md), [script policy](../SECURITY.md) and
-[installation](../README.md#install-the-bundles).
+The same source data generates the Hub index, machine-readable install index
+and human handbook. The validator checks manifest structure, skill ownership,
+relations, profile closure, script access records and SHA-256 digests. CI
+rejects stale generated files. The generator writes only those three outputs.
+The installer previews by default and changes only recognized links in the
+specified destination when asked to apply.
+
+Agent Tooling separates external candidate assessment (skill-analyzer) from
+collection maintenance (skill-maintainer). Core owns generic planning and
+continuity. Writing owns shared editorial specialists. Project Setup owns
+configuration of release automation; GitHub owns release readiness, with
+publication still governed by the consuming project and user authorization.
+
+See [conventions](conventions.md), [maintenance](../AGENTS.md),
+[script policy](../SECURITY.md) and [installation](installation.md).

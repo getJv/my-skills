@@ -1,0 +1,11 @@
+name: bundle-game-development
+version: 2
+entrypoint: null
+skills:
+- phaser-development
+- sprite-production
+- fal-visual-media
+dependencies: []
+optional_dependencies:
+- bundle-engineering
+- bundle-testing

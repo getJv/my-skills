@@ -1,0 +1,6 @@
+version: 2
+bundles:
+- bundle-core
+- bundle-engineering
+- bundle-github
+- bundle-project-setup

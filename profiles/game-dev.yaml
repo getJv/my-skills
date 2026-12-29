@@ -1,0 +1,8 @@
+version: 2
+bundles:
+- bundle-core
+- bundle-engineering
+- bundle-testing
+- bundle-game-development
+exclude:
+- fal-visual-media

@@ -30,7 +30,7 @@ For all modes, stay within the requested project and scope. Inspect only relevan
 
 Gather primary evidence before proposing a claim. Prefer implementation at the target revision, then verified interfaces, schemas, configuration and entry points, observed execution, tests, and existing documentation corroborated by the implementation. A test name or assertion does not establish that it passed. Contextual descriptions rank below code and verified behavior.
 
-Check affected documentation first. Use `docsmap` if available and relevant, then verify every mapping against current files and code. Its absence must not prevent this skill from inspecting the repository directly. Use `codemap` only as optional implementation context. Neither map is proof of runtime behavior.
+Check affected documentation first. Use `docsmap` if available and relevant, then verify every mapping against current files and code. Its absence must not prevent this skill from inspecting the repository directly. Reuse existing codemap artifacts only as optional implementation context. Do not run codemap unless repository mapping is explicitly requested. Neither map is proof of runtime behavior.
 
 Check public APIs, commands and flags, configuration and defaults, data formats, authentication, deployment requirements, compatibility, and removed or renamed behavior when relevant. Inspect the resulting implementation for aliases, adapters, fallbacks, and migration paths before classifying a change as breaking.
 
