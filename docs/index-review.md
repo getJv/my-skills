@@ -31,7 +31,6 @@ See the [pstack review](review-pstack-2026-12-17.md) for the initial analysis of
 | Removed | `loop-engineering` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/loop-engineering/SKILL.md) |
 | Removed | `post-refactor` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/post-refactor/SKILL.md) |
 | Rejected | `poteto-mode` | [Upstream source](https://github.com/backnotprop/pstack/blob/51534cf6ba81c69ebb734fb66478adc4409b9a31/skills/poteto-mode/SKILL.md) |
-| Keep | `pr-writer` | [Sentry pr-writer](https://github.com/getsentry/skills/blob/6bc9c0e69772c3511c424a063e78f396566927dd/skills/pr-writer/SKILL.md) · [review](review-sentry-pr-writer-2026-12-29.md) |
 | Keep | `pr-audit` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/pr-audit/SKILL.md) |
 | Removed | `pr-bump` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/pr-bump/SKILL.md) |
 | Keep | `pr-post-audit` | [Upstream source](https://github.com/akitaonrails/my-skills/blob/2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9/pr-post-audit/SKILL.md) |

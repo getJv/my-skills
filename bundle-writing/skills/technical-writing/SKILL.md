@@ -217,7 +217,20 @@ Explain:
 - Testing and verification performed.
 - Relevant limitations or risks.
 
+For a PR draft or update, resolve the intended base and actual head. Inspect
+the full relevant diff, repository template and existing PR text when updating.
+Distinguish source evidence and observed checks from contributor claims. Report
+pending or unavailable checks for that exact head. Verify issue relationships
+before linking or adding closing keywords.
+
+Return the proposed title and body unless the user authorized creating or
+updating the PR. Before an authorized update, recheck the head and scope;
+read the resulting PR to verify the change. Drafting alone authorizes no
+external writes.
+
 Keep descriptions concise enough for practical code review.
+
+Concept informed by [Sentry pr-writer](https://github.com/getsentry/skills/blob/6bc9c0e69772c3511c424a063e78f396566927dd/skills/pr-writer/SKILL.md).
 
 Do not paste lengthy agent logs, commit histories, or generated reports when a link or short summary is sufficient.
 
