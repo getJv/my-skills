@@ -116,6 +116,16 @@ and suppressions before interpreting results.
   LiveView authorization, uploads, endpoint secrets, proxy headers, and rate/body
   limits.
 
+## Dependency evidence
+
+When dependency risk is in scope, identify the exact lockfile, resolved versions,
+registries, direct and transitive coverage and platform. Match advisory ranges to
+installed versions; separately assess lifecycle scripts and provenance. Record
+which ecosystems or lockfiles the chosen tool cannot parse. Unknown publisher or
+advisory information is unassessed, not clean or automatically dangerous. Use
+only authorized tools and approved network access; do not publish dependency
+inventories or install collectors automatically. Concept: [Trail of Bits supply-chain auditor](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/supply-chain-risk-auditor).
+
 ## Shell, Make, CI, containers, and infrastructure
 
 Apply whenever corresponding files exist, regardless of application language.
