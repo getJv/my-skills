@@ -6,7 +6,7 @@ A skill is a directory containing a `SKILL.md` file with instructions and, when 
 
 The standalone [Skill Hub](skill-hub/SKILL.md) helps an agent choose skills without reading every instruction file.
 
-[Quick start](#quick-start) · [Skill catalog](#skill-catalog) · [How discovery works](#how-discovery-works) · [Maintaining the collection](#maintaining-the-collection) · [Acknowledgments](#acknowledgments)
+[Quick start](#quick-start) · [Skill catalog](#skill-catalog) · [How discovery works](#how-discovery-works) · [Maintaining the collection](#maintaining-the-collection) · [License](#license) · [Acknowledgments](#acknowledgments)
 
 ## Quick start
 
@@ -203,6 +203,12 @@ Use [skill-analyzer](bundle-agent-tooling/skills/skill-analyzer/SKILL.md) for ex
 The [review index](docs/index-review.md) records pinned sources and adoption decisions. Kept skills may need further adaptation. Quarantined and pending candidates stay outside activation. Removed and rejected decisions remain recorded to prevent accidental reintroduction.
 
 See the [script maintenance guide](scripts/README.md) for execution policies and validation, and the [bundle review reference](bundle-agent-tooling/skills/skill-analyzer/references/bundle-review.md) for the candidate review workflow.
+
+## License
+
+The [MIT License](LICENSE) covers original work by Jhonatan Morais in this repository. Third-party material, including portions of adapted skills, remains subject to its own terms. Keep the notices bundled with each skill.
+
+The [attribution ledger](ATTRIBUTIONS.md#active-skills) identifies the sources of each skill. Where it flags unconfirmed redistribution rights, obtain permission for the inherited material before redistributing it. The root license grants no rights to those portions.
 
 ## Acknowledgments
 

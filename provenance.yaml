@@ -9,7 +9,7 @@ sources:
   akita-review:
     repository: https://github.com/akitaonrails/my-skills
     revision: 2cc5a4fca85cfb52cd8eeb7331e81aa42085faf9
-    license: Unconfirmed; no root license found at the reviewed revision.
+    license: No root license found. Only akita-finish/SKILL.md declares MIT among the adapted skills reviewed here.
     evidence: docs/index-review.md; later adaptations are not blanket adoption of this snapshot.
   addy:
     repository: https://github.com/addyosmani/agent-skills
@@ -202,9 +202,9 @@ skills:
     kind: adapted
     sources:
     - akita-review
-    notices: []
-    note: Local final-polish workflow adapted from akita-finish; not wholesale adoption of the rejected upstream
-      skill.
+    notices:
+    - bundle-writing/skills/getjv-finish/LICENSE
+    note: Local editorial workflow adapted from akita-finish. Its SKILL.md declares MIT in the frontmatter.
   github-resolution:
     kind: adapted
     sources:
