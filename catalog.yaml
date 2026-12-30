@@ -9,5 +9,6 @@ bundles:
 - bundle-project-setup
 - bundle-reflect
 - bundle-writing
+- bundle-language-learning
 standalone:
 - skill-hub

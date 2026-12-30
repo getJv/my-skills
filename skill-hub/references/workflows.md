@@ -4,6 +4,7 @@ Use these as selection guidance, not as mandatory pipelines.
 
 | Intent | Primary | Conditional complements | Avoid |
 | --- | --- | --- | --- |
+| Coordinate language study | language-tutor | one requested specialist, language-progress for scoped resume or authorized save | automatic recording or persistence |
 | Refine a prompt | sharpen | implementation-handoff for agreed complex plan | implementing |
 | Investigate a Phaser memory leak | phaser-development | dependency-inspection, benchmark-checklist, verification-planning | whole-repo codemap without request |
 | Plan tests for a multiplayer lobby | e2e-tests | playwright-best-practices, property-based-testing for state invariants | browser launch for planning only |

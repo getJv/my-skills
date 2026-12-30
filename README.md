@@ -51,6 +51,7 @@ See the [installation guide](docs/installation.md) for user and workspace direct
 | [Game development](bundle-game-development/README.md) | Phaser games, sprite production and optional fal.ai visual generation | `phaser-development`, `sprite-production`, `fal-visual-media` |
 | [GitHub](bundle-github/README.md) | Issues, pull requests, approved resolutions and release readiness | `github-review`, `iss-audit`, `pr-audit`, `pr-post-audit`, `github-resolution`, `release-readiness` |
 | [Project setup](bundle-project-setup/README.md) | Project tooling, hooks and release automation configuration | `project-setup`, `configure-pnpm`, `configure-prettier`, `configure-husky`, `release-automation`, `configure-release-please`, `configure-goreleaser` |
+| [Language learning](bundle-language-learning/README.md) | Learner-led lessons, CEFR feedback and opt-in checkpoints | `language-tutor`, `language-assessment`, `language-conversation`, `language-grammar`, `language-vocabulary`, `language-pronunciation`, `language-progress`, `telc-exam-preparation` |
 | [Writing](bundle-writing/README.md) | Technical documentation, editorial review and factual verification | `technical-writing`, `editorial-review`, `unslop`, `humanizer`, `getjv-finish`, `fact-check` |
 | [Reflect](bundle-reflect/README.md) | Durable learnings, technical docs and public product guides | `reflect`, `reflect-learnings`, `reflect-docs`, `reflect-public-docs`, `docsmap` |
 | [Agent tooling](bundle-agent-tooling/README.md) | Skill curation, catalog maintenance and project agent instructions | `skill-analyzer`, `skill-maintainer`, `agent-instructions` |
@@ -145,6 +146,7 @@ Choose a profile to install the skills you need. Every profile includes the Hub.
 | `devops` | Engineering, GitHub and project setup |
 | `github-review` | GitHub review, engineering and testing |
 | `skill-curator` | Agent tooling, Core, reflection and writing |
+| `language-learning` | Language tutor and seven specialists |
 | `writing` | Writing and reflection |
 | `hub-only` | The Hub only |
 
@@ -211,6 +213,8 @@ The [MIT License](LICENSE) covers original work by Jhonatan Morais in this repos
 The [attribution ledger](ATTRIBUTIONS.md#active-skills) identifies the sources of each skill. Where it flags unconfirmed redistribution rights, obtain permission for the inherited material before redistributing it. The root license grants no rights to those portions.
 
 ## Acknowledgments
+
+[JayRHa’s Language Tutor](https://github.com/JayRHa/agent-skills) informed the lesson design. See the [review](docs/review-language-2026-12-30.md).
 
 My Skills began with [Fabio Akita's my-skills](https://github.com/akitaonrails/my-skills) and is independently maintained in [getJv/my-skills](https://github.com/getJv/my-skills). Thank you to the authors and communities whose work has informed this collection.
 

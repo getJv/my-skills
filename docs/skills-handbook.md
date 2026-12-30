@@ -7,10 +7,11 @@ Start with the intent column. Every profile includes the Hub. See [installation]
 | --- | ---: |
 | backend | 29 |
 | devops | 25 |
-| full | 46 |
+| full | 54 |
 | game-dev | 18 |
 | github-review | 19 |
 | hub-only | 1 |
+| language-learning | 9 |
 | minimal | 4 |
 | skill-curator | 18 |
 | writing | 12 |
@@ -110,3 +111,16 @@ Start with the intent column. Every profile includes the Hub. See [installation]
 | [`humanizer`](../bundle-writing/skills/humanizer/SKILL.md) | Naturalize English prose | Translate to activate or change factual meaning | Scoped text edits |
 | [`getjv-finish`](../bundle-writing/skills/getjv-finish/SKILL.md) | Apply the owner's editorial finish to applicable drafts | Change facts or apply outside scope | Scoped text edits |
 | [`fact-check`](../bundle-writing/skills/fact-check/SKILL.md) | Verify public or technical claims against evidence | Pure proofreading or implementation audit | Local read; conditional remote read |
+
+## bundle-language-learning
+
+| Skill | When to use | Avoid | Access |
+| --- | --- | --- | --- |
+| [`language-tutor`](../bundle-language-learning/skills/language-tutor/SKILL.md) | Coordinate a learner-led language lesson or design a study plan | Translate a document for publication | Provided context only |
+| [`language-assessment`](../bundle-language-learning/skills/language-assessment/SKILL.md) | Estimate CEFR performance by language skill from learner samples | Issue an official certificate | Provided context only |
+| [`language-conversation`](../bundle-language-learning/skills/language-conversation/SKILL.md) | Role-play a situation in a target language with turn-based feedback | Write both sides of a finished screenplay | Provided context only |
+| [`language-grammar`](../bundle-language-learning/skills/language-grammar/SKILL.md) | Explain or correct a learner’s grammar in context | Polish a technical article | Provided context only |
+| [`language-vocabulary`](../bundle-language-learning/skills/language-vocabulary/SKILL.md) | Practice vocabulary through retrieval and spaced review | Generate localization keys | Provided context only |
+| [`language-pronunciation`](../bundle-language-learning/skills/language-pronunciation/SKILL.md) | Coach pronunciation or assess audible speech in a language lesson | Grade actual pronunciation from a transcript alone | Provided text or audio only |
+| [`language-progress`](../bundle-language-learning/skills/language-progress/SKILL.md) | Resume a language lesson or save an explicitly authorized study checkpoint | Persist chat history or change global memory | Scoped private read and opt-in writes |
+| [`telc-exam-preparation`](../bundle-language-learning/skills/telc-exam-preparation/SKILL.md) | Practice an original task for a specified telc language and level | Guarantee a passing exam result | Provided context only |

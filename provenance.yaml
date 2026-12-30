@@ -96,6 +96,11 @@ sources:
     revision: 07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1
     license: Apache-2.0 with NOTICE as recorded in proposal.
     evidence: docs/proposals/2026-12-29-awesome-assets.md
+  jayrha-tutor:
+    repository: https://github.com/JayRHa/agent-skills
+    revision: 090f63b7598402117263a52e55f7d0cd3b1404a9
+    license: MIT (root LICENSE, Jannik Reinhard 2026)
+    evidence: docs/review-language-2026-12-30.md
 skills:
   agent-browser:
     kind: vendored
@@ -413,3 +418,43 @@ skills:
     - planning-with-files
     notices: []
     note: Local continuity workflow informed by file-based planning.
+  language-tutor:
+    kind: inspired
+    sources: [jayrha-tutor]
+    notices: []
+    note: Original instructions informed by general tutoring concepts. No upstream text copied.
+  language-assessment:
+    kind: inspired
+    sources: [jayrha-tutor]
+    notices: []
+    note: Original instructions informed by general tutoring concepts. No upstream text copied.
+  language-conversation:
+    kind: inspired
+    sources: [jayrha-tutor]
+    notices: []
+    note: Original instructions informed by general tutoring concepts. No upstream text copied.
+  language-grammar:
+    kind: inspired
+    sources: [jayrha-tutor]
+    notices: []
+    note: Original instructions informed by general tutoring concepts. No upstream text copied.
+  language-vocabulary:
+    kind: inspired
+    sources: [jayrha-tutor]
+    notices: []
+    note: Original instructions informed by general tutoring concepts. No upstream text copied.
+  language-pronunciation:
+    kind: local
+    sources: []
+    notices: []
+    note: Original specialist written for this collection.
+  language-progress:
+    kind: local
+    sources: []
+    notices: []
+    note: Original specialist written for this collection.
+  telc-exam-preparation:
+    kind: local
+    sources: []
+    notices: []
+    note: Original specialist written for this collection.
