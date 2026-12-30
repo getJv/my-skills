@@ -79,3 +79,14 @@ Paths are relative to the trusted collection root. Access notes are descriptive,
 - **getjv-finish** — Apply the owner's editorial finish to applicable drafts. Avoid: Change facts or apply outside scope. Access: Scoped text edits. Path: `bundle-writing/skills/getjv-finish/SKILL.md`.
 - **fact-check** — Verify public or technical claims against evidence. Avoid: Pure proofreading or implementation audit. Access: Local read; conditional remote read. Path: `bundle-writing/skills/fact-check/SKILL.md`. related: technical-writing, editorial-review.
 
+## bundle-language-learning
+
+- **language-tutor** — Coordinate a learner-led language lesson or design a study plan. Avoid: Translate a document for publication. Access: Provided context only. Path: `bundle-language-learning/skills/language-tutor/SKILL.md`. delegates: language-assessment, language-conversation, language-grammar, language-vocabulary, language-pronunciation, language-progress, telc-exam-preparation.
+- **language-assessment** — Estimate CEFR performance by language skill from learner samples. Avoid: Issue an official certificate. Access: Provided context only. Path: `bundle-language-learning/skills/language-assessment/SKILL.md`.
+- **language-conversation** — Role-play a situation in a target language with turn-based feedback. Avoid: Write both sides of a finished screenplay. Access: Provided context only. Path: `bundle-language-learning/skills/language-conversation/SKILL.md`.
+- **language-grammar** — Explain or correct a learner’s grammar in context. Avoid: Polish a technical article. Access: Provided context only. Path: `bundle-language-learning/skills/language-grammar/SKILL.md`.
+- **language-vocabulary** — Practice vocabulary through retrieval and spaced review. Avoid: Generate localization keys. Access: Provided context only. Path: `bundle-language-learning/skills/language-vocabulary/SKILL.md`.
+- **language-pronunciation** — Coach pronunciation or assess audible speech in a language lesson. Avoid: Grade actual pronunciation from a transcript alone. Access: Provided text or audio only. Path: `bundle-language-learning/skills/language-pronunciation/SKILL.md`.
+- **language-progress** — Resume a language lesson or save an explicitly authorized study checkpoint. Avoid: Persist chat history or change global memory. Access: Scoped private read and opt-in writes. Path: `bundle-language-learning/skills/language-progress/SKILL.md`.
+- **telc-exam-preparation** — Practice an original task for a specified telc language and level. Avoid: Guarantee a passing exam result. Access: Provided context only. Path: `bundle-language-learning/skills/telc-exam-preparation/SKILL.md`.
+

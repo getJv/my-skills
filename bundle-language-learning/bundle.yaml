@@ -1,0 +1,14 @@
+name: bundle-language-learning
+version: 2
+entrypoint: language-tutor
+skills:
+- language-tutor
+- language-assessment
+- language-conversation
+- language-grammar
+- language-vocabulary
+- language-pronunciation
+- language-progress
+- telc-exam-preparation
+dependencies: []
+optional_dependencies: []

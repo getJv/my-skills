@@ -48,6 +48,7 @@ not treated as active imports without implementation evidence.
 | [openai-game-studio](https://github.com/openai/plugins) | [`e9ae26d8afef`](https://github.com/openai/plugins/tree/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3) | MIT declared in manifest; license file not confirmed in reviewed tree. | docs/proposals/2026-12-29-openai-phaser-foundations.md; docs/proposals/2026-12-29-openai-sprite-workflow.md |
 | [fal](https://github.com/fal-ai-community/skills) | [`d002845b98ab`](https://github.com/fal-ai-community/skills/tree/d002845b98ab6c19757cab9d73f5865407baa940) | MIT declared in reviews. | docs/review-fal-visual-2026-12-29.md; docs/review-fal-sprite-2026-12-29.md |
 | [awesome-gamedev](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | [`07bce98d05ba`](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1) | Apache-2.0 with NOTICE as recorded in proposal. | docs/proposals/2026-12-29-awesome-assets.md |
+| [jayrha-tutor](https://github.com/JayRHa/agent-skills) | [`090f63b75984`](https://github.com/JayRHa/agent-skills/tree/090f63b7598402117263a52e55f7d0cd3b1404a9) | MIT (root LICENSE, Jannik Reinhard 2026) | docs/review-language-2026-12-30.md |
 
 ## Active skills
 
@@ -99,3 +100,11 @@ not treated as active imports without implementation evidence.
 | [`unslop`](bundle-writing/skills/unslop/SKILL.md) | adapted | pstack-later | [LICENSE](bundle-writing/skills/unslop/LICENSE) | Adapted pstack workflow with local changes and subsequent design influences where listed; MIT notice retained. |
 | [`verification-planning`](bundle-engineering/skills/verification-planning/SKILL.md) | adapted | akita-initial, akita-review | — | Inherited workflow with local changes; later snapshot recorded for review history, not blanket adoption. Confirm redistribution permission for inherited material. |
 | [`work-continuity`](bundle-core/skills/work-continuity/SKILL.md) | inspired | planning-with-files | — | Local continuity workflow informed by file-based planning. |
+| [`language-tutor`](bundle-language-learning/skills/language-tutor/SKILL.md) | inspired | jayrha-tutor | — | Original instructions informed by general tutoring concepts. No upstream text copied. |
+| [`language-assessment`](bundle-language-learning/skills/language-assessment/SKILL.md) | inspired | jayrha-tutor | — | Original instructions informed by general tutoring concepts. No upstream text copied. |
+| [`language-conversation`](bundle-language-learning/skills/language-conversation/SKILL.md) | inspired | jayrha-tutor | — | Original instructions informed by general tutoring concepts. No upstream text copied. |
+| [`language-grammar`](bundle-language-learning/skills/language-grammar/SKILL.md) | inspired | jayrha-tutor | — | Original instructions informed by general tutoring concepts. No upstream text copied. |
+| [`language-vocabulary`](bundle-language-learning/skills/language-vocabulary/SKILL.md) | inspired | jayrha-tutor | — | Original instructions informed by general tutoring concepts. No upstream text copied. |
+| [`language-pronunciation`](bundle-language-learning/skills/language-pronunciation/SKILL.md) | local | — | — | Original specialist written for this collection. |
+| [`language-progress`](bundle-language-learning/skills/language-progress/SKILL.md) | local | — | — | Original specialist written for this collection. |
+| [`telc-exam-preparation`](bundle-language-learning/skills/telc-exam-preparation/SKILL.md) | local | — | — | Original specialist written for this collection. |

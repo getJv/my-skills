@@ -284,3 +284,43 @@ skills:
     related:
     - technical-writing
     - editorial-review
+  language-tutor:
+    use_when: Coordinate a learner-led language lesson or design a study plan
+    avoid_when: Translate a document for publication
+    access: Provided context only
+    delegates:
+    - language-assessment
+    - language-conversation
+    - language-grammar
+    - language-vocabulary
+    - language-pronunciation
+    - language-progress
+    - telc-exam-preparation
+  language-assessment:
+    use_when: Estimate CEFR performance by language skill from learner samples
+    avoid_when: Issue an official certificate
+    access: Provided context only
+  language-conversation:
+    use_when: Role-play a situation in a target language with turn-based feedback
+    avoid_when: Write both sides of a finished screenplay
+    access: Provided context only
+  language-grammar:
+    use_when: Explain or correct a learner’s grammar in context
+    avoid_when: Polish a technical article
+    access: Provided context only
+  language-vocabulary:
+    use_when: Practice vocabulary through retrieval and spaced review
+    avoid_when: Generate localization keys
+    access: Provided context only
+  language-pronunciation:
+    use_when: Coach pronunciation or assess audible speech in a language lesson
+    avoid_when: Grade actual pronunciation from a transcript alone
+    access: Provided text or audio only
+  language-progress:
+    use_when: Resume a language lesson or save an explicitly authorized study checkpoint
+    avoid_when: Persist chat history or change global memory
+    access: Scoped private read and opt-in writes
+  telc-exam-preparation:
+    use_when: Practice an original task for a specified telc language and level
+    avoid_when: Guarantee a passing exam result
+    access: Provided context only
