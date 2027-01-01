@@ -162,15 +162,21 @@ Repeat the command with `--apply` after reviewing the preview.
 
 ### Update or migrate an existing installation
 
-Pull changes into the same trusted checkout and rerun the installer. To remove old or out-of-profile links that belong to this checkout, add `--prune` to both the preview and apply commands. The installer preserves unrelated links and existing files or directories. It reports a collision instead of overwriting them.
-
-If you maintain your own loader script, this command prints the selected absolute skill paths.
+Keep the same checkout so installed symbolic links continue to point to the source of truth. Pull updates and preview the migration before applying it.
 
 ```sh
-python3 -I scripts/install-skills.py --profile full --list
+git pull --ff-only
+python3 -I scripts/install-skills.py --profile full --dest "$HOME/.agents/skills" --prune
+python3 -I scripts/install-skills.py --profile full --dest "$HOME/.agents/skills" --prune --apply
 ```
 
-The installation index contains only active catalog entries. It excludes quarantined material and nested vendor mirrors. Avoid recursively scanning for every `SKILL.md`, which can discover files that are outside the active catalog. For existing links, remote machines and changed skill names, follow the [migration guide](docs/installation.md#migrate-an-existing-load-skill-script).
+Run the last command only after reviewing the preview. The installer updates known links and creates missing ones. With `--prune`, it removes recognized links to retired or out-of-profile skills. It does not recursively delete skill directories.
+
+If the preview reports `conflict (preserved)`, an existing file, directory or unrecognized symbolic link occupies a selected skill's name. No changes are applied to that destination. Inspect the reported path, then move it outside the agent's discovery directories or remove it only if you have confirmed it is a disposable copy. Repeat the preview before applying.
+
+If you use a custom loader such as `loadskills`, replace recursive `SKILL.md` searches with calls to the installer. See the [Fish wrapper](docs/installation.md#fish-loader-example) for multiple destinations and [conflict resolution](docs/installation.md#resolve-installation-conflicts) for a step-by-step migration.
+
+After installation, reload skills if the runtime supports it or start a fresh session. Check the [native inventory](docs/installation.md#verify-installation) against the selected profile: a reload summary reports changes, not necessarily every loaded skill.
 
 ## Maintaining the collection
 
